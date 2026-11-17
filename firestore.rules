@@ -1,0 +1,402 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model - Central de Conteúdo
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: /users/{userId}
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - id: string (optional, immutable, <= 128 chars)
+//   - uid: string (optional, immutable, == userId)
+//   - nome: string (optional, <= 200 chars)
+//   - displayName: string (optional, <= 200 chars)
+//   - email: string (optional, valid email format, <= 254 chars)
+//   - photoURL: string (optional, <= 1000 chars)
+//   - criadoEm: string (optional, immutable, <= 100 chars)
+//   - atualizadoEm: string (optional, <= 100 chars)
+//
+// Collection: /users/{userId}/frentes/{frenteId}
+// Document ID: {frenteId}
+// Fields:
+//   - id: string (optional, immutable, <= 150 chars)
+//   - uid: string (optional, immutable, == userId)
+//   - nome: string (required, 1..200 chars) - Content front/channel name
+//   - categoria: string (optional, <= 100 chars) - Category
+//   - perfil: string (optional, <= 200 chars) - Handle/profile
+//   - segmento: string (optional, <= 200 chars) - Target segment
+//   - tom: string (optional, <= 500 chars) - Tone of voice
+//   - cor: string (optional, <= 50 chars) - Theme color hex/token
+//   - metaPosts: number (optional, 0..10000) - Monthly/weekly posts goal
+//   - metaStories: number (optional, 0..10000) - Stories goal
+//   - metaStoriesDia: number (optional, 0..1000) - Daily stories goal
+//   - ritmoTema: string (optional, <= 100 chars) - Theme cadence
+//   - ordem: number (optional, 0..10000) - Display order
+//   - diretrizes: string (optional, <= 20000 chars) - Editorial guidelines
+//   - datas: list (optional, <= 500 items) - Important dates
+//   - metricas: map (optional, <= 100 keys) - Embedded summary metrics
+//   - criadoEm: string (optional, immutable, <= 100 chars)
+//   - atualizadoEm: string (optional, <= 100 chars)
+//
+// Collection: /users/{userId}/pecas/{pecaId}
+// Document ID: {pecaId}
+// Fields:
+//   - id: string (optional, immutable, <= 150 chars)
+//   - uid: string (optional, immutable, == userId)
+//   - frente: string (required, 1..150 chars) - Associated front ID
+//   - tipo: string (optional, <= 100 chars) - Content format/type
+//   - titulo: string (required, 1..500 chars) - Content title
+//   - data: string (optional, <= 50 chars) - Scheduled date string
+//   - status: string (optional, <= 100 chars) - Workflow status
+//   - notas: string (optional, <= 10000 chars) - Notes
+//   - funcao: string (optional, <= 200 chars) - Content role/objective
+//   - roteiro: string (optional, <= 50000 chars) - Script/body
+//   - promptArte: string (optional, <= 20000 chars) - Visual/AI prompt
+//   - legenda: string (optional, <= 20000 chars) - Caption
+//   - anexos: list (optional, <= 200 items) - Attachments/links
+//   - metricasPeca: map (optional, <= 50 keys) - Piece performance metrics
+//   - origem: string (optional, <= 100 chars) - Origin source
+//   - ideia: string (optional, <= 150 chars) - Source idea ID
+//   - criadoEm: string (optional, immutable, <= 100 chars)
+//   - atualizadoEm: string (optional, <= 100 chars)
+//
+// Collection: /users/{userId}/ideias/{ideiaId}
+// Document ID: {ideiaId}
+// Fields:
+//   - id: string (optional, immutable, <= 150 chars)
+//   - uid: string (optional, immutable, == userId)
+//   - frente: string (required, 1..150 chars) - Associated front ID
+//   - titulo: string (required, 1..500 chars) - Idea title
+//   - descricao: string (optional, <= 20000 chars) - Detailed description
+//   - tipo: string (optional, <= 100 chars) - Suggested format
+//   - funcao: string (optional, <= 200 chars) - Strategic function
+//   - origem: string (optional, <= 100 chars) - Idea source
+//   - status: string (optional, <= 100 chars) - Idea triage status
+//   - criadoEm: string (optional, immutable, <= 100 chars) - Creation timestamp string
+//   - data: string (optional, <= 50 chars) - Target date
+//   - peca: string (optional, <= 150 chars) - Converted piece ID
+//   - aprovadaEm: string (optional, <= 100 chars) - Approval timestamp string
+//   - atualizadoEm: string (optional, <= 100 chars)
+//
+// Collection: /users/{userId}/temas/{temaId}
+// Document ID: {temaId}
+// Fields:
+//   - id: string (optional, immutable, <= 150 chars)
+//   - uid: string (optional, immutable, == userId)
+//   - frente: string (required, 1..150 chars) - Associated front ID
+//   - periodo: string (required, 1..100 chars) - Period identifier
+//   - tema: string (optional, <= 1000 chars) - Central theme
+//   - pautas: string (optional, <= 20000 chars) - Talking points/subtopics
+//   - criadoEm: string (optional, immutable, <= 100 chars)
+//   - atualizadoEm: string (optional, <= 100 chars)
+//
+// Collection: /users/{userId}/metricas/{metricaId}
+// Document ID: {metricaId}
+// Fields:
+//   - id: string (optional, immutable, <= 150 chars)
+//   - uid: string (optional, immutable, == userId)
+//   - frente: string (required, 1..150 chars) - Associated front ID
+//   - periodo: string (required, 1..100 chars) - Period identifier
+//   - seguidores: number (optional, 0..1000000000) - Follower count
+//   - alcance: number (optional, 0..1000000000) - Reach
+//   - engajamento: number (optional, 0..1000000000) - Engagement metric
+//   - viewsStories: number (optional, 0..1000000000) - Story views
+//   - atualizadoEm: string (optional, <= 100 chars) - Update timestamp string
+//   - criadoEm: string (optional, immutable, <= 100 chars)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource based on path userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if user is owner based on document's uid field
+    function isDocOwner() {
+      return isAuthenticated() &&
+        (!('uid' in resource.data) || request.auth.uid == resource.data.uid);
+    }
+
+    // Verify UID hasn't been tampered with on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        (!('uid' in resource.data) && request.resource.data.uid == request.auth.uid) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that immutable fields have not changed when already present
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate required string length
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate optional string (if present, must be string and within length bounds)
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is string &&
+         request.resource.data[field].size() >= minLen &&
+         request.resource.data[field].size() <= maxLen);
+    }
+
+    // Validate optional number within range
+    function isValidOptionalNumber(field, minVal, maxVal) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is number &&
+         request.resource.data[field] >= minVal &&
+         request.resource.data[field] <= maxVal);
+    }
+
+    // Validate optional list with maximum size bound
+    function isValidOptionalList(field, maxSize) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is list &&
+         request.resource.data[field].size() <= maxSize);
+    }
+
+    // Validate optional map with maximum key count bound
+    function isValidOptionalMap(field, maxKeys) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is map &&
+         request.resource.data[field].size() <= maxKeys);
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidUserProfile(data) {
+      return hasOnlyAllowedFields([
+          'id', 'uid', 'nome', 'displayName', 'email', 'photoURL',
+          'criadoEm', 'atualizadoEm'
+        ]) &&
+        isValidOptionalString('id', 1, 128) &&
+        isValidOptionalString('uid', 1, 128) &&
+        isValidOptionalString('nome', 0, 200) &&
+        isValidOptionalString('displayName', 0, 200) &&
+        (!('email' in data) || isValidEmail(data.email)) &&
+        isValidOptionalString('photoURL', 0, 1000) &&
+        isValidOptionalString('criadoEm', 0, 100) &&
+        isValidOptionalString('atualizadoEm', 0, 100);
+    }
+
+    function isValidFrente(data) {
+      return hasRequiredFields(['nome']) &&
+        hasOnlyAllowedFields([
+          'id', 'uid', 'nome', 'categoria', 'perfil', 'segmento', 'tom',
+          'cor', 'metaPosts', 'metaStories', 'metaStoriesDia', 'ritmoTema',
+          'ordem', 'diretrizes', 'datas', 'metricas', 'criadoEm', 'atualizadoEm'
+        ]) &&
+        validStringLength('nome', 1, 200) &&
+        isValidOptionalString('id', 1, 150) &&
+        isValidOptionalString('uid', 1, 128) &&
+        isValidOptionalString('categoria', 0, 100) &&
+        isValidOptionalString('perfil', 0, 200) &&
+        isValidOptionalString('segmento', 0, 200) &&
+        isValidOptionalString('tom', 0, 500) &&
+        isValidOptionalString('cor', 0, 50) &&
+        isValidOptionalNumber('metaPosts', 0, 10000) &&
+        isValidOptionalNumber('metaStories', 0, 10000) &&
+        isValidOptionalNumber('metaStoriesDia', 0, 1000) &&
+        isValidOptionalString('ritmoTema', 0, 100) &&
+        isValidOptionalNumber('ordem', 0, 10000) &&
+        isValidOptionalString('diretrizes', 0, 20000) &&
+        isValidOptionalList('datas', 500) &&
+        isValidOptionalMap('metricas', 100) &&
+        isValidOptionalString('criadoEm', 0, 100) &&
+        isValidOptionalString('atualizadoEm', 0, 100);
+    }
+
+    function isValidPeca(data) {
+      return hasRequiredFields(['frente', 'titulo']) &&
+        hasOnlyAllowedFields([
+          'id', 'uid', 'frente', 'tipo', 'titulo', 'data', 'status',
+          'notas', 'funcao', 'roteiro', 'promptArte', 'legenda',
+          'anexos', 'metricasPeca', 'origem', 'ideia', 'criadoEm', 'atualizadoEm'
+        ]) &&
+        validStringLength('frente', 1, 150) &&
+        validStringLength('titulo', 1, 500) &&
+        isValidOptionalString('id', 1, 150) &&
+        isValidOptionalString('uid', 1, 128) &&
+        isValidOptionalString('tipo', 0, 100) &&
+        isValidOptionalString('data', 0, 50) &&
+        isValidOptionalString('status', 0, 100) &&
+        isValidOptionalString('notas', 0, 10000) &&
+        isValidOptionalString('funcao', 0, 200) &&
+        isValidOptionalString('roteiro', 0, 50000) &&
+        isValidOptionalString('promptArte', 0, 20000) &&
+        isValidOptionalString('legenda', 0, 20000) &&
+        isValidOptionalList('anexos', 200) &&
+        isValidOptionalMap('metricasPeca', 50) &&
+        isValidOptionalString('origem', 0, 100) &&
+        isValidOptionalString('ideia', 0, 150) &&
+        isValidOptionalString('criadoEm', 0, 100) &&
+        isValidOptionalString('atualizadoEm', 0, 100);
+    }
+
+    function isValidIdeia(data) {
+      return hasRequiredFields(['frente', 'titulo']) &&
+        hasOnlyAllowedFields([
+          'id', 'uid', 'frente', 'titulo', 'descricao', 'tipo', 'funcao',
+          'origem', 'status', 'criadoEm', 'data', 'peca', 'aprovadaEm', 'atualizadoEm'
+        ]) &&
+        validStringLength('frente', 1, 150) &&
+        validStringLength('titulo', 1, 500) &&
+        isValidOptionalString('id', 1, 150) &&
+        isValidOptionalString('uid', 1, 128) &&
+        isValidOptionalString('descricao', 0, 20000) &&
+        isValidOptionalString('tipo', 0, 100) &&
+        isValidOptionalString('funcao', 0, 200) &&
+        isValidOptionalString('origem', 0, 100) &&
+        isValidOptionalString('status', 0, 100) &&
+        isValidOptionalString('criadoEm', 0, 100) &&
+        isValidOptionalString('data', 0, 50) &&
+        isValidOptionalString('peca', 0, 150) &&
+        isValidOptionalString('aprovadaEm', 0, 100) &&
+        isValidOptionalString('atualizadoEm', 0, 100);
+    }
+
+    function isValidTema(data) {
+      return hasRequiredFields(['frente', 'periodo']) &&
+        hasOnlyAllowedFields([
+          'id', 'uid', 'frente', 'periodo', 'tema', 'pautas', 'criadoEm', 'atualizadoEm'
+        ]) &&
+        validStringLength('frente', 1, 150) &&
+        validStringLength('periodo', 1, 100) &&
+        isValidOptionalString('id', 1, 150) &&
+        isValidOptionalString('uid', 1, 128) &&
+        isValidOptionalString('tema', 0, 1000) &&
+        isValidOptionalString('pautas', 0, 20000) &&
+        isValidOptionalString('criadoEm', 0, 100) &&
+        isValidOptionalString('atualizadoEm', 0, 100);
+    }
+
+    function isValidMetrica(data) {
+      return hasRequiredFields(['frente', 'periodo']) &&
+        hasOnlyAllowedFields([
+          'id', 'uid', 'frente', 'periodo', 'seguidores', 'alcance',
+          'engajamento', 'viewsStories', 'atualizadoEm', 'criadoEm'
+        ]) &&
+        validStringLength('frente', 1, 150) &&
+        validStringLength('periodo', 1, 100) &&
+        isValidOptionalString('id', 1, 150) &&
+        isValidOptionalString('uid', 1, 128) &&
+        isValidOptionalNumber('seguidores', 0, 1000000000) &&
+        isValidOptionalNumber('alcance', 0, 1000000000) &&
+        isValidOptionalNumber('engajamento', 0, 1000000000) &&
+        isValidOptionalNumber('viewsStories', 0, 1000000000) &&
+        isValidOptionalString('atualizadoEm', 0, 100) &&
+        isValidOptionalString('criadoEm', 0, 100);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && uidUnchanged() && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId) && isDocOwner() && uidNotModified() &&
+                       areImmutableFieldsUnchanged(['id', 'uid', 'criadoEm']) &&
+                       isValidUserProfile(request.resource.data);
+      allow delete: if isOwner(userId) && isDocOwner();
+
+      // Content fronts / channels
+      match /frentes/{frenteId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && uidUnchanged() && isValidFrente(request.resource.data);
+        allow update: if isOwner(userId) && isDocOwner() && uidNotModified() &&
+                         areImmutableFieldsUnchanged(['id', 'uid', 'criadoEm']) &&
+                         isValidFrente(request.resource.data);
+        allow delete: if isOwner(userId) && isDocOwner();
+      }
+
+      // Scheduled content pieces
+      match /pecas/{pecaId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && uidUnchanged() && isValidPeca(request.resource.data);
+        allow update: if isOwner(userId) && isDocOwner() && uidNotModified() &&
+                         areImmutableFieldsUnchanged(['id', 'uid', 'criadoEm']) &&
+                         isValidPeca(request.resource.data);
+        allow delete: if isOwner(userId) && isDocOwner();
+      }
+
+      // Content ideas inbox
+      match /ideias/{ideiaId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && uidUnchanged() && isValidIdeia(request.resource.data);
+        allow update: if isOwner(userId) && isDocOwner() && uidNotModified() &&
+                         areImmutableFieldsUnchanged(['id', 'uid', 'criadoEm']) &&
+                         isValidIdeia(request.resource.data);
+        allow delete: if isOwner(userId) && isDocOwner();
+      }
+
+      // Period themes per front
+      match /temas/{temaId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && uidUnchanged() && isValidTema(request.resource.data);
+        allow update: if isOwner(userId) && isDocOwner() && uidNotModified() &&
+                         areImmutableFieldsUnchanged(['id', 'uid', 'criadoEm']) &&
+                         isValidTema(request.resource.data);
+        allow delete: if isOwner(userId) && isDocOwner();
+      }
+
+      // Monthly/weekly metric snapshots per front
+      match /metricas/{metricaId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && uidUnchanged() && isValidMetrica(request.resource.data);
+        allow update: if isOwner(userId) && isDocOwner() && uidNotModified() &&
+                         areImmutableFieldsUnchanged(['id', 'uid', 'criadoEm']) &&
+                         isValidMetrica(request.resource.data);
+        allow delete: if isOwner(userId) && isDocOwner();
+      }
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

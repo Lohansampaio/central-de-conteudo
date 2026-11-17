@@ -1,0 +1,702 @@
+{
+  "frentes": [
+    {
+      "id": "lohanakin",
+      "nome": "Lohan Akin",
+      "categoria": "Pessoal",
+      "perfil": "@lohan.akin",
+      "segmento": "Perfil pessoal: bastidores, rotina e conquistas",
+      "tom": "Pessoal e próximo, em primeira pessoa",
+      "cor": "#F50109",
+      "metaPosts": 1,
+      "metaStories": 5,
+      "ritmoTema": "semana",
+      "metaStoriesDia": 0,
+      "ordem": 0,
+      "metricas": {
+        "seguidores": 2480,
+        "alcance": 14200,
+        "engajamento": 6.4,
+        "viewsStories": 480,
+        "cliquesLink": 95,
+        "atualizadoEm": "2026-11-15"
+      }
+    },
+    {
+      "id": "linkedin",
+      "nome": "LinkedIn",
+      "categoria": "Pessoal",
+      "perfil": "Lohan Sampaio",
+      "segmento": "Carreira: projetos, aulas, conquistas e aprendizados profissionais",
+      "tom": "Profissional e direto, contando o processo e o resultado",
+      "cor": "#0A66C2",
+      "metaPosts": 2,
+      "metaStories": 0,
+      "ritmoTema": "mes",
+      "metaStoriesDia": 0,
+      "ordem": 1,
+      "metricas": {
+        "seguidores": 1850,
+        "alcance": 9600,
+        "engajamento": 5.1,
+        "viewsStories": 0,
+        "cliquesLink": 140,
+        "atualizadoEm": "2026-11-15"
+      }
+    },
+    {
+      "id": "google",
+      "nome": "Google Students",
+      "perfil": "@akinsampaio",
+      "segmento": "IA, tecnologia e criação: embaixador estudantil Google",
+      "tom": "Didático e animado; AKIN é a marca principal e o Google fica como contexto",
+      "cor": "#2563EB",
+      "metaPosts": 3,
+      "metaStories": 4,
+      "categoria": "Pessoal",
+      "ritmoTema": "semana",
+      "metaStoriesDia": 0,
+      "ordem": 2,
+      "metricas": {
+        "seguidores": 3120,
+        "alcance": 28400,
+        "engajamento": 7.8,
+        "viewsStories": 620,
+        "cliquesLink": 210,
+        "atualizadoEm": "2026-11-15"
+      }
+    },
+    {
+      "id": "cqs",
+      "nome": "Conta que Soma",
+      "perfil": "@lohan.akin",
+      "segmento": "Educação financeira: formação co.liga / Fundação Roberto Marinho",
+      "tom": "Próximo e sem economês; finanças do dia a dia",
+      "cor": "#CA8A04",
+      "metaPosts": 1,
+      "metaStories": 2,
+      "categoria": "Pessoal",
+      "ritmoTema": "mes",
+      "metaStoriesDia": 0,
+      "ordem": 3,
+      "metricas": {
+        "seguidores": 2480,
+        "alcance": 6300,
+        "engajamento": 5.9,
+        "viewsStories": 390,
+        "cliquesLink": 45,
+        "atualizadoEm": "2026-11-15"
+      }
+    },
+    {
+      "id": "laleska",
+      "nome": "Coletivo Laleska d'Capri",
+      "perfil": "@coletivolaleskadcapri",
+      "segmento": "Coletivo LGBTQIAPN+: comunidade, cultura e ações coletivas",
+      "tom": "Comunitário, afetivo e de convocação",
+      "cor": "#C026D3",
+      "metaPosts": 2,
+      "metaStories": 3,
+      "categoria": "Projetos",
+      "ritmoTema": "mes",
+      "metaStoriesDia": 0,
+      "ordem": 4,
+      "datas": [
+        "lgbt",
+        "trans",
+        "raca",
+        "bahia"
+      ],
+      "metricas": {
+        "seguidores": 1640,
+        "alcance": 11500,
+        "engajamento": 8.2,
+        "viewsStories": 340,
+        "cliquesLink": 78,
+        "atualizadoEm": "2026-11-15"
+      }
+    },
+    {
+      "id": "fenix",
+      "nome": "Fênix",
+      "perfil": "",
+      "segmento": "Time de futebol formado por homens trans: esporte, visibilidade e comunidade trans",
+      "tom": "Orgulho, força coletiva e vida de time; os jogadores como protagonistas",
+      "cor": "#EA580C",
+      "metaPosts": 1,
+      "metaStories": 2,
+      "categoria": "Projetos",
+      "ritmoTema": "mes",
+      "metaStoriesDia": 0,
+      "ordem": 5,
+      "datas": [
+        "trans",
+        "futebol",
+        "lgbt"
+      ],
+      "metricas": {
+        "seguidores": 1290,
+        "alcance": 8900,
+        "engajamento": 9.1,
+        "viewsStories": 310,
+        "cliquesLink": 52,
+        "atualizadoEm": "2026-11-15"
+      }
+    },
+    {
+      "id": "netgool",
+      "nome": "Netgool Telecom",
+      "perfil": "@netgooltelecom",
+      "segmento": "Cliente: serviço de storymaker (stories e vídeos de feed) para provedor de internet de Salvador",
+      "tom": "Segue o Guia de Tom de Voz da marca e o planejamento mensal",
+      "cor": "#059669",
+      "metaPosts": 2,
+      "metaStories": 40,
+      "categoria": "Comercial",
+      "metaStoriesDia": 8,
+      "ritmoTema": "mes",
+      "ordem": 6,
+      "metricas": {
+        "seguidores": 8450,
+        "alcance": 42000,
+        "engajamento": 4.5,
+        "viewsStories": 1150,
+        "cliquesLink": 320,
+        "atualizadoEm": "2026-11-15"
+      }
+    }
+  ],
+  "pecas": [
+    {
+      "id": "p1",
+      "frente": "cqs",
+      "tipo": "Carrossel",
+      "titulo": "Anúncio: fui selecionado no Conta que Soma",
+      "data": "2026-11-16",
+      "status": "Roteiro",
+      "notas": "Post anunciando a seleção no edital. Publicar nos dois perfis.",
+      "funcao": "Atrair"
+    },
+    {
+      "id": "p2",
+      "frente": "cqs",
+      "tipo": "Story",
+      "titulo": "Bastidores: primeiro contato com a formação",
+      "data": "2026-11-19",
+      "status": "Ideia",
+      "notas": "",
+      "funcao": "Conectar"
+    },
+    {
+      "id": "p3",
+      "frente": "google",
+      "tipo": "Post",
+      "titulo": "Dica de IA para criar com o Gemini",
+      "data": "2026-11-20",
+      "status": "Ideia",
+      "notas": "",
+      "funcao": "Atrair"
+    },
+    {
+      "id": "p4",
+      "frente": "google",
+      "tipo": "Story",
+      "titulo": "Contagem para o encontro do Google",
+      "data": "2026-11-22",
+      "status": "Ideia",
+      "notas": "",
+      "funcao": "Comunidade"
+    },
+    {
+      "id": "p5",
+      "frente": "google",
+      "tipo": "Reels",
+      "titulo": "Encontro do Google: vídeo em collab",
+      "data": "2026-11-24",
+      "status": "Ideia",
+      "notas": "Mostrar nos dois perfis.",
+      "funcao": "Atrair"
+    },
+    {
+      "id": "p6",
+      "frente": "google",
+      "tipo": "Story",
+      "titulo": "Cobertura ao vivo do encontro",
+      "data": "2026-11-24",
+      "status": "Ideia",
+      "notas": "",
+      "funcao": "Conectar"
+    },
+    {
+      "id": "p7",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "Stories da semana (planejamento mensal)",
+      "data": "2026-11-17",
+      "status": "Produção",
+      "notas": "Exemplo: ajuste conforme o planejamento da Netgool.",
+      "funcao": "Qualificar"
+    },
+    {
+      "id": "p8",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "Stories: dica de Wi-Fi",
+      "data": "2026-11-19",
+      "status": "Ideia",
+      "notas": "Exemplo.",
+      "funcao": "Qualificar"
+    },
+    {
+      "id": "p9",
+      "frente": "netgool",
+      "tipo": "Reels",
+      "titulo": "Vídeo de feed com NORDESTeuSOU",
+      "data": "2026-11-21",
+      "status": "Roteiro",
+      "notas": "Exemplo.",
+      "funcao": "Atrair"
+    },
+    {
+      "id": "p10",
+      "frente": "laleska",
+      "tipo": "Arte",
+      "titulo": "Divulgação da próxima ação cultural",
+      "data": "2026-11-20",
+      "status": "Ideia",
+      "notas": "Exemplo: edite ou apague.",
+      "funcao": "Comunidade"
+    },
+    {
+      "id": "p11",
+      "frente": "fenix",
+      "tipo": "Carrossel",
+      "titulo": "Bastidores do treino do Fênix",
+      "data": "2026-11-25",
+      "status": "Ideia",
+      "notas": "Exemplo: edite ou apague.",
+      "funcao": "Conectar"
+    },
+    {
+      "id": "p12",
+      "frente": "linkedin",
+      "tipo": "Artigo",
+      "titulo": "Seleção no Conta que Soma: o que é a formação e por que me inscrevi",
+      "data": "2026-11-17",
+      "status": "Ideia",
+      "notas": "Versão profissional do anúncio.",
+      "funcao": "Conectar"
+    },
+    {
+      "id": "pmwio5sd034m",
+      "frente": "lohanakin",
+      "tipo": "Story",
+      "titulo": "Caos real: equilibrando prazos, gravações e vida pessoal",
+      "data": "2026-11-16",
+      "status": "Roteiro",
+      "notas": "Faça uma sequência de stories ao longo do dia mostrando os bastidores reais da rotina, como roteiros riscados, deslocamentos pela cidade e pausas entre tarefas. Feche com uma enquete ou caixinha perguntando qual desafio a galera está encarando na semana para puxar papo na DM.",
+      "funcao": "Comunidade",
+      "origem": "ia",
+      "ideia": "imwio5fc2k97",
+      "anexos": []
+    },
+    {
+      "id": "pmwio8kx17zw",
+      "frente": "google",
+      "tipo": "Post",
+      "titulo": "Quer meus prompts de roteiro? Comente para receber antes do dia 24",
+      "data": "2026-11-16",
+      "status": "Roteiro",
+      "notas": "Faça uma publicação direta mostrando três momentos em que você trava na hora de criar e peça para comentarem uma palavra-chave para receber seu guia de prompts por mensagem. A chamada clara transforma a curiosidade sobre o pré-evento em ação direta da audiência.",
+      "funcao": "Vender",
+      "origem": "ia",
+      "ideia": "imwio7qh2pqo",
+      "anexos": [],
+      "promptArte": "1) Texto que vai na arte\n\nTítulo principal:\nTrava na hora de escrever seus roteiros?\n\nTópicos (3 momentos):\n1. Tela em branco sem saber por onde começar\n2. Gancho fraco nos 3 primeiros segundos\n3. Texto longo e sem ritmo na hora de gravar\n\nChamada para ação (destaque):\nQuer meus prompts de roteiro?\nComenta ROTEIRO que eu te mando o guia na DM antes do dia 24.\n\nAssinatura discreta no rodapé:\n@akinsampaio | Embaixador Google Students\n\n\n2) Composição e hierarquia\n\nFormato vertical 4:5 (1080x1350px) pensado para leitura rápida no celular.\n\nTopo: Título principal centralizado ou alinhado à esquerda com peso visual forte, deixando clara a dor logo no primeiro segundo de atenção.\nCentro: Três blocos horizontais empilhados (estilo lista limpa ou cards semitransparentes) numerados de 1 a 3, com ícones minimalistas ao lado de cada frase (ex: página vazia, cronômetro/olho, balão de fala).\nBase: Faixa ou botão em cor de destaque abrigando a pergunta \"Quer meus prompts de roteiro?\" e a instrução direta \"Comenta ROTEIRO\" em caixa alta para facilitar a leitura. Logo abaixo, a data limite (antes do dia 24) e a assinatura @akinsampaio com o contexto de Embaixador Google Students menor e mais discreto.\nFundo: A imagem de fundo fica posicionada atrás de um degradê escuro (do centro para baixo ou da esquerda para a direita) para que todo o texto tenha contraste alto sem poluir a foto.\n\n\n3) Paleta e tipografia sugeridas\n\nPaleta de cores:\n- Fundo e base escura: Grafite profundo (#141619) para dar contraste e cara de estúdio/tecnologia sem ficar frio demais.\n- Texto principal: Branco gelo (#F8F9FA) para leitura confortável.\n- Cor de destaque principal (marca AKIN): Amarelo-âmbar vibrante (#FFB703) ou laranja-coral (#FF6B35) usado nos números 1, 2, 3, na palavra \"ROTEIRO\" e no bloco do botão de ação.\n- Detalhes secundários (contexto tech/Google): Azul elétrico (#4285F4) ou verde suave (#34A853) apenas em linhas finas de contorno dos cards ou nos ícones pequenos.\n\nTipografia:\n- Títulos e destaque da palavra-chave: Space Grotesk (Bold/ExtraBold) ou Plus Jakarta Sans (ExtraBold) — passa personalidade jovem, didática e moderna.\n- Tópicos e textos de apoio: Inter ou DM Sans (Regular/Medium) — garante clareza absoluta mesmo em telas pequenas.\n\n\n4) Prompt de imagem em inglês\n\nEditorial lifestyle photography of a young Black Brazilian man in his early twenties with short curly hair, wearing stylish casual streetwear and modern glasses, sitting at a minimalist creative desk in a cozy studio room. Warm natural sunlight mixes with subtle amber and cool blue LED accent lighting in the background. He is leaning forward with a pen in hand over an open blank notebook next to a sleek laptop, looking thoughtful and inspired as a creative idea sparks. Authentic content creator setup, rich dark shadows, generous clean negative space on the upper and lower areas for text overlay, shot on 35mm lens, shallow depth of field, realistic skin textures, crisp details, vertical 4:5 composition. No text, no letters, no words, no numbers, no logos, no watermarks."
+    },
+    {
+      "id": "pmwiq028su0v",
+      "frente": "lohanakin",
+      "tipo": "Reels",
+      "titulo": "3 conquistas deste ano que começaram num momento de dúvida",
+      "data": "2026-11-16",
+      "status": "Roteiro",
+      "notas": "Grave um vídeo curto direto para a câmera, intercalando com cenas de arquivo pessoal, para contar três avanços recentes na sua caminhada como criador. Funciona para alcançar pessoas novas porque compartilha vitórias reais e acessíveis sem parecer arrogante.",
+      "funcao": "Atrair",
+      "origem": "ia",
+      "ideia": "imwio5fc2j3l",
+      "anexos": []
+    },
+    {
+      "id": "pmwiq0j18e0t",
+      "frente": "google",
+      "tipo": "Reels",
+      "titulo": "3 usos do Gemini que economizam 1 hora por dia de estudante",
+      "data": "2026-11-17",
+      "status": "Roteiro",
+      "notas": "Reels rápido mostrando na tela: resumo de PDF, plano de estudos e revisão de texto. Fecha perguntando qual o seguidor quer ver em detalhe.",
+      "funcao": "Atrair",
+      "origem": "claude",
+      "ideia": "i1",
+      "anexos": []
+    },
+    {
+      "id": "pmwiq1anoi3s",
+      "frente": "google",
+      "tipo": "Artigo",
+      "titulo": "De Salvador para a semana de criação: como a IA destravou minha rotina",
+      "data": "2026-11-18",
+      "status": "Roteiro",
+      "notas": "Publique um texto no LinkedIn contando os bastidores da preparação pré-evento e explicando como delegar rascunhos repetitivos para a IA abriu tempo para sua direção criativa. O relato honesto gera identificação com universitários e criadores fora do eixo tradicional.",
+      "funcao": "Conectar",
+      "origem": "ia",
+      "ideia": "imwio7qh21mt",
+      "anexos": []
+    },
+    {
+      "id": "pmwirkmhiscx",
+      "frente": "laleska",
+      "tipo": "Carrossel",
+      "titulo": "20 de novembro: nossas referências negras e trans que abriram caminho",
+      "data": "2026-11-20",
+      "status": "Roteiro",
+      "notas": "Apresente retratos e histórias breves de lideranças e artistas negros e trans da Bahia e do Brasil que sustentam nossa memória viva, fechando com um convite para o público citar outros nomes nos comentários. Chamar a rede para construir essa lista transforma a data em aquilombamento coletivo e gera conversa real.",
+      "funcao": "Comunidade",
+      "origem": "ia",
+      "ideia": "imwirkfatvei",
+      "anexos": []
+    }
+  ],
+  "ideias": [
+    {
+      "id": "i1",
+      "frente": "google",
+      "titulo": "3 usos do Gemini que economizam 1 hora por dia de estudante",
+      "descricao": "Reels rápido mostrando na tela: resumo de PDF, plano de estudos e revisão de texto. Fecha perguntando qual o seguidor quer ver em detalhe.",
+      "tipo": "Reels",
+      "funcao": "Atrair",
+      "origem": "claude",
+      "status": "aprovada",
+      "criadoEm": "2026-11-16T01:20:00Z",
+      "peca": "pmwiq0j18e0t",
+      "aprovadaEm": "2026-11-16T03:45:31.916Z"
+    },
+    {
+      "id": "i2",
+      "frente": "google",
+      "titulo": "O que faz um Embaixador Estudantil do Google (e como entrar)",
+      "descricao": "Carrossel explicando o programa, os níveis (Explorador → Expert) e o que mudou na sua rotina. Gera autoridade e responde dúvida comum.",
+      "tipo": "Carrossel",
+      "funcao": "Qualificar",
+      "origem": "claude",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T01:20:00Z"
+    },
+    {
+      "id": "i3",
+      "frente": "google",
+      "titulo": "Caixa de perguntas: o que você quer que eu pergunte no encontro do Google?",
+      "descricao": "Story com caixa de perguntas antes do dia 24. As respostas viram conteúdo da cobertura.",
+      "tipo": "Story",
+      "funcao": "Comunidade",
+      "origem": "claude",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T01:20:00Z"
+    },
+    {
+      "id": "i4",
+      "frente": "lohanakin",
+      "titulo": "Um dia comigo: de instrutor a creator",
+      "descricao": "Reels de bastidor mostrando aula na Infinity, gravação e edição no mesmo dia.",
+      "tipo": "Reels",
+      "funcao": "Conectar",
+      "origem": "claude",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T01:20:00Z"
+    },
+    {
+      "id": "i5",
+      "frente": "linkedin",
+      "titulo": "O que ensinar Game Design para iniciantes me ensinou sobre comunicar",
+      "descricao": "Post de reflexão com 3 aprendizados práticos das aulas.",
+      "tipo": "Post",
+      "funcao": "Qualificar",
+      "origem": "claude",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T01:20:00Z"
+    },
+    {
+      "id": "imwiniubnvdu",
+      "frente": "linkedin",
+      "titulo": "Como estruturo uma aula prática do zero em 4 etapas",
+      "descricao": "Mostre o passo a passo que você usa para transformar um conceito técnico em exercício prático, usando um exemplo real de turma e o que os alunos produziram. Isso evidencia sua metodologia de ensino e reforça sua autoridade técnica.",
+      "tipo": "Carrossel",
+      "funcao": "Qualificar",
+      "origem": "ia",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T02:35:46.307Z"
+    },
+    {
+      "id": "imwiniubndhr",
+      "frente": "linkedin",
+      "titulo": "O erro de escopo que quase travou um projeto meu",
+      "descricao": "Relate uma situação real em que o prazo ou o tamanho de uma entrega fugiu do planejado, explicando o que você ajustou na rotina para concluir o trabalho. Contar erros com foco na solução gera identificação e confiança com colegas e recrutadores.",
+      "tipo": "Post",
+      "funcao": "Conectar",
+      "origem": "ia",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T02:35:46.307Z"
+    },
+    {
+      "id": "imwiniubn6g3",
+      "frente": "linkedin",
+      "titulo": "3 decisões de design que resolveram gargalos reais",
+      "descricao": "No Dia Nacional do Design, detalhe três ajustes simples de fluxo ou usabilidade que melhoraram o resultado final de projetos em que você atuou. Textos aprofundados com casos práticos ampliam o alcance entre profissionais de produto e tecnologia.",
+      "data": "2026-11-05",
+      "tipo": "Artigo",
+      "funcao": "Atrair",
+      "origem": "ia",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T02:35:46.307Z"
+    },
+    {
+      "id": "imwiniubnsh5",
+      "frente": "linkedin",
+      "titulo": "Como levo oficinas e projetos criativos para equipes",
+      "descricao": "Apresente em uma imagem limpa os formatos de oficinas, consultorias e projetos que você conduz, destacando resultados já obtidos com grupos anteriores. Feche convidando empresas e instituições interessadas para conversar sobre demandas dos próximos meses.",
+      "tipo": "Arte",
+      "funcao": "Vender",
+      "origem": "ia",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T02:35:46.307Z"
+    },
+    {
+      "id": "imwio5fc2brk",
+      "frente": "lohanakin",
+      "titulo": "O que significa carregar minhas raízes e criar em Salvador",
+      "descricao": "Mostre fotos suas em pontos de Salvador que fazem parte da sua história, acompanhadas de um texto em primeira pessoa sobre a importância do 20 de novembro na sua trajetória. Funciona porque foge de frases prontas da data, gera identificação real e fortalece o vínculo com quem te acompanha.",
+      "data": "2026-11-20",
+      "tipo": "Carrossel",
+      "funcao": "Conectar",
+      "origem": "ia",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T02:53:19.970Z"
+    },
+    {
+      "id": "imwio5fc2k97",
+      "frente": "lohanakin",
+      "titulo": "Caos real: equilibrando prazos, gravações e vida pessoal",
+      "descricao": "Faça uma sequência de stories ao longo do dia mostrando os bastidores reais da rotina, como roteiros riscados, deslocamentos pela cidade e pausas entre tarefas. Feche com uma enquete ou caixinha perguntando qual desafio a galera está encarando na semana para puxar papo na DM.",
+      "tipo": "Story",
+      "funcao": "Comunidade",
+      "origem": "ia",
+      "status": "aprovada",
+      "criadoEm": "2026-11-16T02:53:19.970Z",
+      "peca": "pmwio5sd034m",
+      "aprovadaEm": "2026-11-16T02:53:38.230Z"
+    },
+    {
+      "id": "imwio5fc2j3l",
+      "frente": "lohanakin",
+      "titulo": "3 conquistas deste ano que começaram num momento de dúvida",
+      "descricao": "Grave um vídeo curto direto para a câmera, intercalando com cenas de arquivo pessoal, para contar três avanços recentes na sua caminhada como criador. Funciona para alcançar pessoas novas porque compartilha vitórias reais e acessíveis sem parecer arrogante.",
+      "tipo": "Reels",
+      "funcao": "Atrair",
+      "origem": "ia",
+      "status": "aprovada",
+      "criadoEm": "2026-11-16T02:53:19.970Z",
+      "peca": "pmwiq028su0v",
+      "aprovadaEm": "2026-11-16T03:45:10.187Z"
+    },
+    {
+      "id": "imwio7qh2tkk",
+      "frente": "google",
+      "titulo": "Como ajusto prompts de IA para criar com identidade e sem estereótipos",
+      "descricao": "No Dia da Consciência Negra, mostre na tela como você corrige comandos genéricos para gerar textos e referências visuais que representem pessoas negras de Salvador com naturalidade. O vídeo alcança quem se interessa por tecnologia e cultura sem discurso pronto, destacando o olhar autoral do AKIN.",
+      "data": "2026-11-20",
+      "tipo": "Reels",
+      "funcao": "Atrair",
+      "origem": "ia",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T02:55:07.718Z"
+    },
+    {
+      "id": "imwio7qh26nx",
+      "frente": "google",
+      "titulo": "Como usei IA para preparar meu portfólio antes do encontro do Google",
+      "descricao": "Mostre o passo a passo de como organizou seus projetos, revisou textos e estruturou pontos de conversa com ajuda de IA para chegar pronto ao evento do dia 24. O conteúdo ensina um uso real para estudantes e reforça sua autoridade prática na criação digital.",
+      "tipo": "Carrossel",
+      "funcao": "Qualificar",
+      "origem": "ia",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T02:55:07.718Z"
+    },
+    {
+      "id": "imwio7qh2nvo",
+      "frente": "google",
+      "titulo": "Enquete nos bastidores: qual desafio de IA entra no vídeo collab?",
+      "descricao": "Grave uma sequência rápida separando equipamentos e planejando a semana enquanto abre uma enquete para o público escolher o tema do vídeo em collab. Essa troca coloca os seguidores na direção criativa e fortalece o senso de grupo antes da viagem.",
+      "tipo": "Story",
+      "funcao": "Comunidade",
+      "origem": "ia",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T02:55:07.718Z"
+    },
+    {
+      "id": "imwio7qh21mt",
+      "frente": "google",
+      "titulo": "De Salvador para a semana de criação: como a IA destravou minha rotina",
+      "descricao": "Publique um texto no LinkedIn contando os bastidores da preparação pré-evento e explicando como delegar rascunhos repetitivos para a IA abriu tempo para sua direção criativa. O relato honesto gera identificação com universitários e criadores fora do eixo tradicional.",
+      "tipo": "Artigo",
+      "funcao": "Conectar",
+      "origem": "ia",
+      "status": "aprovada",
+      "criadoEm": "2026-11-16T02:55:07.718Z",
+      "peca": "pmwiq1anoi3s",
+      "aprovadaEm": "2026-11-16T03:46:07.460Z"
+    },
+    {
+      "id": "imwio7qh2pqo",
+      "frente": "google",
+      "titulo": "Quer meus prompts de roteiro? Comente para receber antes do dia 24",
+      "descricao": "Faça uma publicação direta mostrando três momentos em que você trava na hora de criar e peça para comentarem uma palavra-chave para receber seu guia de prompts por mensagem. A chamada clara transforma a curiosidade sobre o pré-evento em ação direta da audiência.",
+      "tipo": "Post",
+      "funcao": "Vender",
+      "origem": "ia",
+      "status": "aprovada",
+      "criadoEm": "2026-11-16T02:55:07.718Z",
+      "peca": "pmwio8kx17zw",
+      "aprovadaEm": "2026-11-16T02:55:57.550Z"
+    },
+    {
+      "id": "imwiqytt2ej8",
+      "frente": "lohanakin",
+      "titulo": "Me ajuda a decidir: bastidores dos meus próximos passos",
+      "descricao": "Sequência de cinco stories mostrando duas ideias ou projetos pessoais que estou avaliando para as próximas semanas, usando enquetes e caixinha de perguntas. Mostra o processo antes de ficar pronto e abre espaço real para quem me acompanha opinar e conversar no direct.",
+      "tipo": "Story",
+      "funcao": "Comunidade",
+      "origem": "ia",
+      "status": "nova",
+      "criadoEm": "2026-11-16T04:12:10.982Z"
+    },
+    {
+      "id": "imwiqytt2bzc",
+      "frente": "lohanakin",
+      "titulo": "3 referências negras que moldam meu trabalho hoje",
+      "descricao": "Carrossel em primeira pessoa apresentando três pessoas ou projetos negros que influenciam meu jeito de criar e explicando o impacto prático deles na minha rotina. Marca o Dia da Consciência Negra fugindo de textos genéricos e gera salvamentos e compartilhamentos com gente nova.",
+      "data": "2026-11-20",
+      "tipo": "Carrossel",
+      "funcao": "Atrair",
+      "origem": "ia",
+      "status": "nova",
+      "criadoEm": "2026-11-16T04:12:10.982Z"
+    },
+    {
+      "id": "imwiqytt3cmn",
+      "frente": "lohanakin",
+      "titulo": "Como ajustei meu espaço e roteiro para gravar sem travar",
+      "descricao": "Reels direto mostrando meu canto de gravação atual e os pequenos ajustes de luz, áudio e texto que adotei para produzir com mais leveza. Une bastidores reais com dica prática, mostrando domínio do meu ofício sem parecer aula engessada.",
+      "tipo": "Reels",
+      "funcao": "Qualificar",
+      "origem": "ia",
+      "status": "nova",
+      "criadoEm": "2026-11-16T04:12:10.982Z"
+    },
+    {
+      "id": "imwiqzab8217",
+      "frente": "lohanakin",
+      "titulo": "bastidores gravação",
+      "descricao": "",
+      "tipo": "Story",
+      "funcao": "Comunidade",
+      "origem": "lohan",
+      "status": "descartada",
+      "criadoEm": "2026-11-16T04:12:32.372Z"
+    },
+    {
+      "id": "imwiqzivifvu",
+      "frente": "lohanakin",
+      "titulo": "Bastidores de 20/11: quem constrói junto comigo fora do feed",
+      "descricao": "Mostre fotos reais de encontros, conversas ou parcerias com outros profissionais negros neste ano e conte um aprendizado prático de cada troca. Celebra a Consciência Negra a partir de vivências reais e próximas, fugindo de homenagens genéricas e gerando conexão genuína.",
+      "data": "2026-11-20",
+      "tipo": "Carrossel",
+      "funcao": "Conectar",
+      "origem": "ia",
+      "status": "nova",
+      "criadoEm": "2026-11-16T04:12:43.470Z"
+    },
+    {
+      "id": "imwirkfas8km",
+      "frente": "laleska",
+      "titulo": "Quem faz a roda girar: bastidores da nossa última ação cultural",
+      "descricao": "Mostre trechos rápidos da montagem, abraços, falas da galera e agradecimentos a quem construiu o encontro em Salvador. Esse olhar próximo valoriza o protagonismo de quem esteve junto e fortalece o vínculo afetivo com o coletivo.",
+      "tipo": "Reels",
+      "funcao": "Conectar",
+      "origem": "ia",
+      "status": "nova",
+      "criadoEm": "2026-11-16T04:28:58.612Z"
+    },
+    {
+      "id": "imwirkfatvei",
+      "frente": "laleska",
+      "titulo": "20 de novembro: nossas referências negras e trans que abriram caminho",
+      "descricao": "Apresente retratos e histórias breves de lideranças e artistas negros e trans da Bahia e do Brasil que sustentam nossa memória viva, fechando com um convite para o público citar outros nomes nos comentários. Chamar a rede para construir essa lista transforma a data em aquilombamento coletivo e gera conversa real.",
+      "data": "2026-11-20",
+      "tipo": "Carrossel",
+      "funcao": "Comunidade",
+      "origem": "ia",
+      "status": "nova",
+      "criadoEm": "2026-11-16T04:28:58.612Z"
+    },
+    {
+      "id": "imwirkfaty5a",
+      "frente": "laleska",
+      "titulo": "Cuidado sem tabu: onde fazer testagem gratuita e acolhimento em Salvador",
+      "descricao": "Compartilhe um guia direto com locais e horários de testagem gratuita e retirada de insumos de prevenção na cidade antes do Dia Mundial de Luta contra a Aids. Falar de saúde de forma acessível quebra estigmas e firma o perfil como ponto de apoio confiável.",
+      "data": "2026-11-28",
+      "tipo": "Post",
+      "funcao": "Qualificar",
+      "origem": "ia",
+      "status": "nova",
+      "criadoEm": "2026-11-16T04:28:58.612Z"
+    },
+    {
+      "id": "imwirkfatsn9",
+      "frente": "laleska",
+      "titulo": "Quer somar com o Laleska d'Capri? Veja como colar nas próximas frentes",
+      "descricao": "Publique uma sequência curta de stories explicando de forma objetiva como apoiar o coletivo com tempo, divulgação ou recursos, usando enquete e link direto para contato. A convocação clara transforma quem já acompanha o trabalho em rede ativa nas próximas ações.",
+      "tipo": "Story",
+      "funcao": "Vender",
+      "origem": "ia",
+      "status": "nova",
+      "criadoEm": "2026-11-16T04:28:58.612Z"
+    }
+  ],
+  "temas": {
+    "google__w2026-11-16": {
+      "frente": "google",
+      "periodo": "w2026-11-16",
+      "tema": "Criar com IA antes do encontro do Google",
+      "pautas": "Contagem para o encontro (24/11)\nCobertura e vídeo collab\nDica prática de IA"
+    },
+    "cqs__m2026-11": {
+      "frente": "cqs",
+      "periodo": "m2026-11",
+      "tema": "Anúncio da seleção",
+      "pautas": "Post de anúncio\nBastidores da formação"
+    },
+    "google__w2026-11-23": {
+      "frente": "google",
+      "periodo": "w2026-11-23",
+      "tema": "Encontro do Google: bastidores e o que eu aprendi",
+      "pautas": "Cobertura do encontro (24/11)\nVídeo collab\nResumo do que aprendi"
+    },
+    "laleska__m2026-11": {
+      "frente": "laleska",
+      "periodo": "m2026-11",
+      "tema": "Memória viva e aquilombamento: nossas histórias negras e trans fortalecendo a comunidade",
+      "pautas": "Bastidores e rostos da nossa ação cultural: mostrar o que rolou na prática, agradecer quem somou e fortalecer os laços de quem esteve junto\n20 de novembro em dupla homenagem: resgatar referências negras e trans que abriram caminho e chamar a rede para citar seus nomes nos comentários\nCuidado que começa antes do 01/12: conversa direta e sem tabu sobre prevenção, acolhimento e onde encontrar testagem gratuita em Salvador\nChamada aberta para fortalecer o Laleska d'Capri: convite objetivo para quem quer apoiar, doar tempo ou colar nas próximas frentes do coletivo"
+    }
+  },
+  "atualizadoEm": "2026-11-17T23:57:48.814Z"
+}
