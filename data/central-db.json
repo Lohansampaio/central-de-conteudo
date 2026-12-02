@@ -157,13 +157,14 @@
       "ritmoTema": "mes",
       "ordem": 6,
       "metricas": {
-        "seguidores": 8450,
-        "alcance": 42000,
-        "engajamento": 4.5,
-        "viewsStories": 1150,
-        "cliquesLink": 320,
-        "atualizadoEm": "2026-11-15"
-      }
+        "seguidores": 1900,
+        "alcance": 12363,
+        "engajamento": 1.2,
+        "viewsStories": 120,
+        "cliquesLink": 80,
+        "atualizadoEm": "2026-11-20"
+      },
+      "compartilhamento": "9qbrbjnjv824"
     }
   ],
   "pecas": [
@@ -365,6 +366,102 @@
       "origem": "ia",
       "ideia": "imwirkfatvei",
       "anexos": []
+    },
+    {
+      "id": "n8nmwle3yj2hktn",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "08:30 · Home office sem travar cedo",
+      "data": "2026-11-17",
+      "status": "Ideia",
+      "funcao": "Atrair",
+      "roteiro": "Gravado no cantinho do café ou mesa de trabalho, olho no olho: 'Começou a reunião das nove e a sua imagem congelou bem na hora de falar? Ninguém merece passar esse sufoco logo cedo em casa.' Pedir para votar na enquete.",
+      "notas": "Formato: enquete\nTexto na tela: Sua internet aguenta o home office?\nSticker: enquete\nCTA: Vota aí: Roda lisa / Me deixa na mão",
+      "origem": "n8n"
+    },
+    {
+      "id": "n8nmwle3yj3w9zv",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "10:00 · A casa de máquinas nossa",
+      "data": "2026-11-17",
+      "status": "Ideia",
+      "funcao": "Conectar",
+      "roteiro": "Bastidor rápido com técnico ou atendente na sede (ex.: 'Bom dia! Aqui é o Rafael, técnico da Netgool'). Falar: 'Muita gente pergunta por que nossa fibra é estável. A gente tem Data Center próprio aqui em Salvador — é tipo a casa de máquinas da sua internet, pra tudo rodar pertinho de você.' Não mostrar telas de sistema, senhas ou dados.",
+      "notas": "Formato: bastidor\nTexto na tela: Um dia na Netgool: Data Center próprio\nSticker: nenhum\nCTA: Manda um oi se já viu nossa equipe na rua",
+      "origem": "n8n"
+    },
+    {
+      "id": "n8nmwle3yj330jj",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "11:30 · Roteador escondido derruba sinal",
+      "data": "2026-11-17",
+      "status": "Ideia",
+      "funcao": "Qualificar",
+      "roteiro": "Mostrar um roteador escondido atrás da TV ou dentro do rack fechado e depois colocá-lo num local alto e aberto. Falar: 'Ninguém te conta isso sobre a sua internet: às vezes a fibra chega certinha, mas o roteador tá sufocado atrás da TV. Coloca num lugar alto e livre pro sinal circular melhor pela casa.'",
+      "notas": "Formato: dica rápida\nTexto na tela: Onde tá o seu roteador hoje?\nSticker: nenhum\nCTA: Salva essa dica pra testar em casa",
+      "origem": "n8n"
+    },
+    {
+      "id": "n8nmwle3yj3bn76",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "13:30 · WIFI GO na rua salvando",
+      "data": "2026-11-17",
+      "status": "Ideia",
+      "funcao": "Comunidade",
+      "roteiro": "Gravado andando na calçada no Nordeste de Amaralina (evitar mostrar rostos de terceiros ou fachadas identificáveis; caso apareça cliente ou fachada, colher autorização de imagem antes). Falar: 'Sabe quando você tá na rua resolvendo um corre, acaba o 4G e precisa pedir um carro ou mandar um Pix? Quem é cliente Netgool conecta de graça no WIFI GO pela nossa área de cobertura com o próprio login de assinante. A Netgool é daqui e facilita sua vida.'",
+      "notas": "Formato: vídeo falado\nTexto na tela: Sem dados na rua? Tem WIFI GO!\nSticker: nenhum\nCTA: Comenta EU USO se já conectou na rua",
+      "origem": "n8n"
+    },
+    {
+      "id": "n8nmwle3yj3sg1u",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "15:30 · Curso grátis no Qualifica Pro",
+      "data": "2026-11-17",
+      "status": "Ideia",
+      "funcao": "Qualificar",
+      "roteiro": "Atendente (ex.: Carla, do atendimento) falando para a câmera: 'Muita gente ainda não sabe, mas quem é cliente Netgool tem acesso ao Qualifica Pro, com cursos profissionalizantes grátis pra dar um gás no currículo ou aprender uma profissão nova. Me conta aqui qual área você queria estudar!'",
+      "notas": "Formato: caixinha\nTexto na tela: Cursos grátis no Qualifica Pro\nSticker: caixinha\nCTA: Responde na caixinha qual curso você faria",
+      "origem": "n8n"
+    },
+    {
+      "id": "n8nmwle3yj340ve",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "17:00 · Síndico tranquilo no Rio Vermelho",
+      "data": "2026-11-17",
+      "status": "Ideia",
+      "funcao": "Conectar",
+      "roteiro": "Bate-papo rápido de 20 segundos com um síndico ou morador de condomínio parceiro no Rio Vermelho contando como o prédio ficou organizado e sem reclamação de queda no trabalho remoto. Atenção: colher autorização de imagem assinada do morador ou síndico e do condomínio se mostrar fachada.",
+      "notas": "Formato: prova social\nTexto na tela: Prédio organizado, síndico sem dor de cabeça\nSticker: nenhum\nCTA: Segue a gente pra acompanhar nosso trabalho",
+      "origem": "n8n"
+    },
+    {
+      "id": "n8nmwle3yj3a7hb",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "18:30 · Médico 24h direto no celular",
+      "data": "2026-11-17",
+      "status": "Ideia",
+      "funcao": "Vender",
+      "roteiro": "Tom próximo e acolhedor, olhando para a câmera: 'Três da manhã, criança com febre. E agora? Ninguém merece sair de casa de madrugada pra enfrentar fila. Com o Bem Estar da Netgool, você tem telemedicina 24 horas direto no celular, pra falar com médico sem sair de casa e sem aperreio.'",
+      "notas": "Formato: vídeo falado\nTexto na tela: Telemedicina 24h sem pegar fila\nSticker: link\nCTA: Chama no WhatsApp pra saber como ativar",
+      "origem": "n8n"
+    },
+    {
+      "id": "n8nmwle3yj3iuu0",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "20:00 · Conta de luz tá pesada?",
+      "data": "2026-11-17",
+      "status": "Ideia",
+      "funcao": "Vender",
+      "roteiro": "Atendente falando de forma direta e consultiva: 'A conta de luz veio alta esse mês de novo? Muita gente aqui em Salvador não sabe, mas com a Netgool Energia você usa energia solar e ainda ganha desconto na sua internet 100% fibra, de 600 MB a 1 GIGA. Quer ver se já atendemos a sua rua ou prédio?'",
+      "notas": "Formato: oferta\nTexto na tela: Energia solar + desconto na internet\nSticker: link\nCTA: Clica no link e consulta no WhatsApp",
+      "origem": "n8n"
     }
   ],
   "ideias": [
@@ -698,5 +795,5 @@
       "pautas": "Bastidores e rostos da nossa ação cultural: mostrar o que rolou na prática, agradecer quem somou e fortalecer os laços de quem esteve junto\n20 de novembro em dupla homenagem: resgatar referências negras e trans que abriram caminho e chamar a rede para citar seus nomes nos comentários\nCuidado que começa antes do 01/12: conversa direta e sem tabu sobre prevenção, acolhimento e onde encontrar testagem gratuita em Salvador\nChamada aberta para fortalecer o Laleska d'Capri: convite objetivo para quem quer apoiar, doar tempo ou colar nas próximas frentes do coletivo"
     }
   },
-  "atualizadoEm": "2026-11-17T23:57:48.814Z"
+  "atualizadoEm": "2026-11-20T15:24:57.183Z"
 }

@@ -49,3 +49,16 @@ Aplicação web full-stack construída em **Next.js 16 (App Router)**, **React 1
    npm run dev
    ```
 5. Abra `http://localhost:3000` no navegador.
+
+---
+
+## Fase 1 · Postagem de stories (nov/2026)
+
+- **Postar hoje** (menu lateral): os stories do dia em ordem de horário, com *Baixar*, *Copiar* o sticker e *Marcar postado*.
+- **Campos do story** (na peça do tipo Story): horário, mídia (gravação/arte), sticker e observação.
+- **Player do time** (`/time`): link só de visualização, no formato dos stories do Instagram. Crie em ⚙️ Config → Player do time.
+  - No modo local o link (`/time?f=netgool`) só abre no seu PC. Na nuvem (Vercel + login) o link `/time?k=...` funciona para o time.
+  - Vídeos acima de 8 MB: anexe como link (Google Drive). Na nuvem, imagens embutidas grandes podem não aparecer no player.
+- **Rota do n8n** (`/api/n8n/stories`): `GET` devolve o contexto da frente; `POST` grava stories. Só substitui stories do n8n que ainda estão em "Ideia" e sem arquivo.
+  - Na Vercel, configure `N8N_KEY`, `FIREBASE_SERVICE_ACCOUNT` e `CENTRAL_OWNER_UID` (veja `.env.example`).
+- Depois de atualizar o código, rode `npm install` (entrou o pacote `firebase-admin`).

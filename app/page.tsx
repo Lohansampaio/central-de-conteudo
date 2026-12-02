@@ -25,6 +25,9 @@ import {
   CATS,
 } from "@/lib/types";
 import { INITIAL_DATA } from "@/lib/initialData";
+import StoryFields from "@/app/components/StoryFields";
+import ListaDoDia from "@/app/components/ListaDoDia";
+import { montarCompartilhamento, novoCodigo } from "@/lib/stories";
 import { getFirebaseServices, isFirebaseEnvConfigured } from "@/lib/firebase";
 import {
   onAuthStateChanged,
@@ -51,7 +54,8 @@ type ViewType =
   | "frentes"
   | "metricas"
   | "frente"
-  | "peca";
+  | "peca"
+  | "hoje";
 
 type StudioTab = "roteiro" | "arte" | "legenda" | "resultados" | "tudo";
 
@@ -152,6 +156,7 @@ export default function CentralDeConteudoPage() {
   const [statusMsg, setStatusMsg] = useState<string>("carregando…");
   const [theme, setTheme] = useState<"auto" | "light" | "dark">("auto");
   const [user, setUser] = useState<User | null>(null);
+  const lastLocalSaveRef = useRef<number>(0);
   const [authUnlocked, setAuthUnlocked] = useState<boolean>(false);
   const [emailInput, setEmailInput] = useState<string>("");
   const [passwordInput, setPasswordInput] = useState<string>("");
@@ -346,7 +351,7 @@ export default function CentralDeConteudoPage() {
       setCursor(m[2]);
     } else if (
       (m = s.match(
-        /^(semana|mes|pipeline|ideias|temas|frentes|metricas)(?:-(\d{4}-\d{2}-\d{2}))?$/
+        /^(semana|mes|pipeline|ideias|temas|frentes|metricas|hoje)(?:-(\d{4}-\d{2}-\d{2}))?$/
       ))
     ) {
       const v = m[1] as ViewType;
@@ -463,6 +468,7 @@ export default function CentralDeConteudoPage() {
       temas: nextTemas,
       atualizadoEm: new Date().toISOString(),
     };
+    lastLocalSaveRef.current = Date.parse(payload.atualizadoEm);
     try {
       localStorage.setItem("cc-local", JSON.stringify(payload));
     } catch (e) {
@@ -482,6 +488,37 @@ export default function CentralDeConteudoPage() {
       })
       .catch(() => {});
   };
+
+  // Modo local: ao voltar para a aba, recarrega o disco se algo (ex.: n8n) gravou depois
+  // do último salvamento desta tela — evita que a tela aberta apague o que a automação criou.
+  useEffect(() => {
+    if (syncMode !== "local") return;
+    const verificar = () => {
+      if (document.visibilityState !== "visible" || !isHydratedRef.current) return;
+      fetch("/api/local-db")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((res) => {
+          const d = res?.data;
+          const t = d?.atualizadoEm ? Date.parse(d.atualizadoEm) : 0;
+          if (!d || t <= lastLocalSaveRef.current) return;
+          lastLocalSaveRef.current = t;
+          if (Array.isArray(d.frentes) && d.frentes.length) setFrentes(d.frentes);
+          if (Array.isArray(d.pecas)) setPecas(d.pecas);
+          if (Array.isArray(d.ideias)) setIdeias(d.ideias);
+          if (d.temas && typeof d.temas === "object") setTemas(d.temas);
+          setStatusMsg("atualizado com o que a automação gravou");
+        })
+        .catch(() => {});
+    };
+    window.addEventListener("focus", verificar);
+    document.addEventListener("visibilitychange", verificar);
+    const t = setInterval(verificar, 60000);
+    return () => {
+      window.removeEventListener("focus", verificar);
+      document.removeEventListener("visibilitychange", verificar);
+      clearInterval(t);
+    };
+  }, [syncMode]);
 
   // Salva sempre no LocalStorage e no arquivo em disco (após hidratação inicial concluída)
   useEffect(() => {
@@ -517,6 +554,49 @@ export default function CentralDeConteudoPage() {
       await deleteDoc(doc(db, "users", user.uid, colName, id));
       setStatusMsg("tudo salvo na nuvem");
     } catch {}
+  };
+
+  // ---------- Player do time: publica os stories das frentes compartilhadas ----------
+  const shareCacheRef = useRef<Record<string, string>>({});
+  const [shareFrenteId, setShareFrenteId] = useState<string>("netgool");
+  useEffect(() => {
+    if (syncMode !== "online" || !user) return;
+    const { db } = getFirebaseServices();
+    if (!db) return;
+    const t = setTimeout(() => {
+      frentes
+        .filter((f) => f.compartilhamento)
+        .forEach((f) => {
+          const codigo = f.compartilhamento as string;
+          const dados = montarCompartilhamento(user.uid, f, pecas);
+          const chave = JSON.stringify({ ...dados, atualizadoEm: "" });
+          if (shareCacheRef.current[codigo] === chave) return;
+          shareCacheRef.current[codigo] = chave;
+          setDoc(doc(db, "compartilhados", codigo), dados).catch(() => {
+            delete shareCacheRef.current[codigo];
+          });
+        });
+    }, 2000);
+    return () => clearTimeout(t);
+  }, [pecas, frentes, syncMode, user]);
+
+  const linkDoTime = (f: Frente) => {
+    const base = typeof window !== "undefined" ? window.location.origin : "";
+    return syncMode === "online" && f.compartilhamento
+      ? `${base}/time?k=${f.compartilhamento}`
+      : `${base}/time?f=${f.id}`;
+  };
+
+  const desativarLinkDoTime = async (f: Frente) => {
+    const codigo = f.compartilhamento;
+    saveFrente({ ...f, compartilhamento: "" });
+    const { db } = getFirebaseServices();
+    if (db && user && codigo) {
+      try {
+        await deleteDoc(doc(db, "compartilhados", codigo));
+      } catch {}
+    }
+    showToast("Link do time desativado.");
   };
 
   const pushAllLocalToCloud = async () => {
@@ -4026,6 +4106,10 @@ export default function CentralDeConteudoPage() {
                   </div>
                 </section>
 
+                {p.tipo === "Story" ? (
+                  <StoryFields p={p} onChange={savePeca} />
+                ) : null}
+
                 {renderDeliverableBox(
                   "roteiro",
                   p.tipo === "Story"
@@ -4396,6 +4480,7 @@ export default function CentralDeConteudoPage() {
     temas: "Temas & Pautas",
     frentes: "Frentes & Canais",
     metricas: "Métricas & Desempenho",
+    hoje: "Postar · Lista do dia",
   };
 
   const backLabel = () =>
@@ -4459,6 +4544,20 @@ export default function CentralDeConteudoPage() {
               <path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" />
             </svg>
             Calendário
+          </button>
+          <button
+            className="sitem"
+            aria-current={view === "hoje"}
+            onClick={() => {
+              setPrevNav(null);
+              setView("hoje");
+              window.scrollTo(0, 0);
+            }}
+          >
+            <svg className="i" viewBox="0 0 24 24">
+              <path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
+            </svg>
+            Postar hoje
           </button>
           <button
             className="sitem"
@@ -4695,6 +4794,8 @@ export default function CentralDeConteudoPage() {
                   ? "Ideias para aprovar"
                   : view === "metricas"
                   ? "Métricas e desempenho"
+                  : view === "hoje"
+                  ? "O que postar"
                   : view === "temas"
                   ? "Temas de " + periodLabelWeek()
                   : periodLabel()}
@@ -4935,6 +5036,17 @@ export default function CentralDeConteudoPage() {
           ? renderTemasView()
           : view === "metricas"
           ? renderMetricasView()
+          : view === "hoje"
+          ? (
+            <ListaDoDia
+              frentes={frentes}
+              pecas={pecas}
+              hoje={todayS}
+              savePeca={savePeca}
+              openPeca={openEditPeca}
+              showToast={showToast}
+            />
+          )
           : renderFrentesView()}
       </main>
 
@@ -5220,6 +5332,80 @@ export default function CentralDeConteudoPage() {
                 />
               </div>
             </div>
+
+            {(() => {
+              const sf =
+                frentes.find((x) => x.id === shareFrenteId) || frentes[0];
+              if (!sf) return null;
+              const ativo = Boolean(sf.compartilhamento);
+              return (
+                <div className="field">
+                  <label>Player do time (só visualização)</label>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <select
+                      value={sf.id}
+                      onChange={(e) => setShareFrenteId(e.target.value)}
+                    >
+                      {frentes.map((x) => (
+                        <option key={x.id} value={x.id}>
+                          {x.nome}
+                        </option>
+                      ))}
+                    </select>
+                    {ativo ? (
+                      <>
+                        <button
+                          type="button"
+                          className="btn primary"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(linkDoTime(sf));
+                              showToast("Link do time copiado.");
+                            } catch {
+                              showToast(linkDoTime(sf));
+                            }
+                          }}
+                        >
+                          Copiar link
+                        </button>
+                        <button
+                          type="button"
+                          className="btn"
+                          onClick={() => window.open(linkDoTime(sf), "_blank")}
+                        >
+                          Abrir
+                        </button>
+                        <button
+                          type="button"
+                          className="btn danger"
+                          onClick={() => desativarLinkDoTime(sf)}
+                        >
+                          Desativar
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn primary"
+                        onClick={() => {
+                          saveFrente({ ...sf, compartilhamento: novoCodigo() });
+                          showToast(`Link do time criado para ${sf.nome}.`);
+                        }}
+                      >
+                        Criar link do time
+                      </button>
+                    )}
+                  </div>
+                  <small style={{ color: "var(--muted)" }}>
+                    {ativo
+                      ? syncMode === "online"
+                        ? "Quem tiver o link vê os stories de ontem até daqui a 13 dias. Nada pode ser editado por lá."
+                        : "Você está no modo local: o link só abre neste computador. Depois de publicar na Vercel e entrar na nuvem, o link passa a funcionar para o time."
+                      : "Cria um link só de visualização com os stories desta frente."}
+                  </small>
+                </div>
+              );
+            })()}
 
             <div className="field">
               <label>

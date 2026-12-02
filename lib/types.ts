@@ -29,6 +29,7 @@ export interface Frente {
   diretrizes?: string;
   datas?: string[];
   metricas?: MetricaFrenteSnapshot;
+  compartilhamento?: string; // código do link do Player do time (vazio = não compartilhado)
 }
 
 export interface AnexoPeca {
@@ -50,8 +51,22 @@ export interface MetricaPeca {
   linkPost?: string;
 }
 
+export type MidiaStory = "gravacao" | "arte";
+export type TipoSticker = "nenhum" | "enquete" | "caixinha" | "quiz" | "link" | "contagem" | "outro";
+
+export interface StickerStory {
+  tipo: TipoSticker;
+  texto?: string; // pergunta, opções (uma por linha), link ou texto do sticker
+}
+
 export interface Peca {
   id: string;
+  // Campos de Story (usados na Lista do dia e no Player do time)
+  horario?: string; // "HH:MM"
+  midia?: MidiaStory;
+  sticker?: StickerStory;
+  obs?: string; // observação para quem vai postar
+  postadoEm?: string; // ISO
   frente: string;
   tipo: TipoPeca;
   titulo: string;

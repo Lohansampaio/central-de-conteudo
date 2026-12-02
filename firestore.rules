@@ -227,8 +227,10 @@ service cloud.firestore {
         hasOnlyAllowedFields([
           'id', 'uid', 'nome', 'categoria', 'perfil', 'segmento', 'tom',
           'cor', 'metaPosts', 'metaStories', 'metaStoriesDia', 'ritmoTema',
-          'ordem', 'diretrizes', 'datas', 'metricas', 'criadoEm', 'atualizadoEm'
+          'ordem', 'diretrizes', 'datas', 'metricas', 'criadoEm', 'atualizadoEm',
+          'compartilhamento'
         ]) &&
+        isValidOptionalString('compartilhamento', 0, 64) &&
         validStringLength('nome', 1, 200) &&
         isValidOptionalString('id', 1, 150) &&
         isValidOptionalString('uid', 1, 128) &&
@@ -254,8 +256,14 @@ service cloud.firestore {
         hasOnlyAllowedFields([
           'id', 'uid', 'frente', 'tipo', 'titulo', 'data', 'status',
           'notas', 'funcao', 'roteiro', 'promptArte', 'legenda',
-          'anexos', 'metricasPeca', 'origem', 'ideia', 'criadoEm', 'atualizadoEm'
+          'anexos', 'metricasPeca', 'origem', 'ideia', 'criadoEm', 'atualizadoEm',
+          'horario', 'midia', 'sticker', 'obs', 'postadoEm'
         ]) &&
+        isValidOptionalString('horario', 0, 10) &&
+        isValidOptionalString('midia', 0, 20) &&
+        isValidOptionalMap('sticker', 5) &&
+        isValidOptionalString('obs', 0, 2000) &&
+        isValidOptionalString('postadoEm', 0, 100) &&
         validStringLength('frente', 1, 150) &&
         validStringLength('titulo', 1, 500) &&
         isValidOptionalString('id', 1, 150) &&
@@ -395,6 +403,18 @@ service cloud.firestore {
     }
 
     // Default deny for all other paths
+    // Player do time: qualquer pessoa com o link (código longo) vê; só o dono escreve.
+    match /compartilhados/{codigo} {
+      allow get: if codigo.size() >= 12;
+      allow list: if false;
+      allow create: if isAuthenticated() &&
+        request.resource.data.uid == request.auth.uid;
+      allow update: if isAuthenticated() &&
+        resource.data.uid == request.auth.uid &&
+        request.resource.data.uid == request.auth.uid;
+      allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
