@@ -3,18 +3,24 @@ import { NextResponse } from "next/server";
 
 /**
  * Cliente de IA com resiliência:
- * - tenta de novo quando o provedor responde "ocupado" (429 / 5xx / high demand);
- * - se continuar ocupado, passa para modelos reserva do Gemini;
+ * - desabilita retries lentos internos do SDK (maxRetries: 0) para não estourar o timeout de 60s na Vercel;
+ * - em 429 / cota diária esgotada, pula imediatamente para o próximo modelo reserva (sem perder tempo repetindo);
+ * - em 503 / instabilidade momentânea, tenta 1 vez de novo rápido e depois passa para o próximo modelo;
  * - se houver chave do Claude, usa o Claude como última reserva (e vice-versa).
  *
  * Modelos reserva do Gemini: variável GEMINI_FALLBACK_MODELS (separados por vírgula).
  */
 
-const DEFAULT_GEMINI_FALLBACKS = ["gemini-3.8-flash", "gemini-flash-latest"];
+const DEFAULT_GEMINI_FALLBACKS = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-4-argon",
+];
 
-// Tempo máximo gasto tentando (fica abaixo do limite da função na Vercel)
+// Tempo máximo gasto tentando (fica com folga abaixo do limite de 60s da função na Vercel)
 const TIME_BUDGET_MS = 45_000;
-const RETRY_DELAY_MS = 1_500;
+const PER_CALL_TIMEOUT_MS = 22_000;
+const RETRY_DELAY_MS = 1_000;
 
 export interface AiOpts {
   useClaude: boolean;
@@ -35,7 +41,7 @@ export interface AiResult {
   usedFallback: boolean;
 }
 
-/** Erro amigável quando todos os modelos estão ocupados. */
+/** Erro amigável quando todos os modelos estão ocupados ou sem cota. */
 export class AiBusyError extends Error {
   constructor(message: string) {
     super(message);
@@ -65,17 +71,25 @@ function errStatus(err: unknown): number | undefined {
   return m ? Number(m[1]) : undefined;
 }
 
-/** Provedor ocupado ou instável: vale tentar de novo / trocar de modelo. */
-function isBusy(err: unknown): boolean {
+/** Limite de cota / 429: não adianta insistir no mesmo modelo, pula direto para o próximo. */
+function isQuotaOrRateLimit(err: unknown): boolean {
   const status = errStatus(err);
-  if (status && [408, 429, 500, 502, 503, 504, 529].includes(status)) return true;
+  if (status === 429) return true;
   const msg = err instanceof Error ? err.message : String(err);
-  return /high demand|overloaded|unavailable|resource_exhausted|rate limit|try again later|timeout|ECONNRESET|fetch failed/i.test(
+  return /rate limit|resource_exhausted|quota|requests per day|too many requests/i.test(msg);
+}
+
+/** Provedor temporariamente ocupado ou instável (5xx / high demand): vale tentar 1x de novo e depois pular. */
+function isTransientBusy(err: unknown): boolean {
+  const status = errStatus(err);
+  if (status && [408, 500, 502, 503, 504, 529].includes(status)) return true;
+  const msg = err instanceof Error ? err.message : String(err);
+  return /high demand|overloaded|unavailable|try again later|timeout|ECONNRESET|fetch failed/i.test(
     msg
   );
 }
 
-/** Modelo não existe ou não está liberado para a chave: pula para o próximo. */
+/** Modelo não existe ou não está liberado para a chave: pula direto para o próximo. */
 function isModelUnavailable(err: unknown): boolean {
   const status = errStatus(err);
   if (status === 404) return true;
@@ -87,41 +101,54 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function callGemini(prompt: string, model: string, opts: AiOpts): Promise<string> {
   const ai = new GoogleGenAI({ apiKey: opts.geminiKey });
-  const interaction = await ai.interactions.create({
-    model,
-    input: prompt,
-    ...(opts.geminiResponseFormat ? { response_format: opts.geminiResponseFormat } : {}),
-  } as Parameters<typeof ai.interactions.create>[0]);
+  const interaction = await ai.interactions.create(
+    {
+      model,
+      input: prompt,
+      ...(opts.geminiResponseFormat ? { response_format: opts.geminiResponseFormat } : {}),
+    } as Parameters<typeof ai.interactions.create>[0],
+    {
+      maxRetries: 0,
+      timeout: PER_CALL_TIMEOUT_MS,
+    }
+  );
   return ((interaction as { output_text?: string }).output_text || "").trim();
 }
 
 async function callClaude(prompt: string, model: string, opts: AiOpts): Promise<string> {
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": opts.anthropicKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model,
-      max_tokens: opts.maxTokens || 2500,
-      messages: [{ role: "user", content: prompt }],
-    }),
-  });
-  if (!res.ok) {
-    const errText = await res.text();
-    const error = new Error(`Erro na API da Anthropic (${res.status}): ${errText}`) as Error & {
-      status?: number;
-    };
-    error.status = res.status;
-    throw error;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PER_CALL_TIMEOUT_MS);
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": opts.anthropicKey,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({
+        model,
+        max_tokens: opts.maxTokens || 2500,
+        messages: [{ role: "user", content: prompt }],
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      const error = new Error(`Erro na API da Anthropic (${res.status}): ${errText}`) as Error & {
+        status?: number;
+      };
+      error.status = res.status;
+      throw error;
+    }
+    const data = await res.json();
+    const textBlock = (data.content || []).find(
+      (b: { type: string; text?: string }) => b.type === "text"
+    );
+    return (textBlock?.text || "").trim();
+  } finally {
+    clearTimeout(timer);
   }
-  const data = await res.json();
-  const textBlock = (data.content || []).find(
-    (b: { type: string; text?: string }) => b.type === "text"
-  );
-  return (textBlock?.text || "").trim();
 }
 
 function buildCandidates(opts: AiOpts): Candidate[] {
@@ -137,8 +164,8 @@ function buildCandidates(opts: AiOpts): Candidate[] {
 }
 
 /**
- * Gera texto com tentativas automáticas e modelos reserva.
- * Lança AiBusyError se todos estiverem ocupados.
+ * Gera texto com failover rápido entre modelos reserva.
+ * Lança AiBusyError se todos estiverem sem cota ou ocupados.
  */
 export async function generateText(prompt: string, opts: AiOpts): Promise<AiResult> {
   const candidates = buildCandidates(opts);
@@ -151,8 +178,9 @@ export async function generateText(prompt: string, opts: AiOpts): Promise<AiResu
   let lastError: unknown = null;
 
   for (let i = 0; i < candidates.length; i++) {
+    if (Date.now() - start > TIME_BUDGET_MS) break;
     const c = candidates[i];
-    // 2 tentativas por modelo (a 2ª só se o provedor estiver ocupado)
+
     for (let attempt = 1; attempt <= 2; attempt++) {
       if (Date.now() - start > TIME_BUDGET_MS) break;
       try {
@@ -166,16 +194,25 @@ export async function generateText(prompt: string, opts: AiOpts): Promise<AiResu
         return { text, provider: c.provider, model: c.model, usedFallback: i > 0 };
       } catch (err) {
         lastError = err;
-        if (isBusy(err)) {
-          console.warn(`[IA] ${c.provider}/${c.model} ocupado (tentativa ${attempt}):`, err instanceof Error ? err.message : err);
+        if (isQuotaOrRateLimit(err)) {
+          console.warn(
+            `[IA] ${c.provider}/${c.model} atingiu limite/cota (429), pulando imediatamente para o próximo modelo.`
+          );
+          break; // pula direto sem repetir o mesmo modelo
+        }
+        if (isModelUnavailable(err)) {
+          console.warn(`[IA] ${c.provider}/${c.model} indisponível para esta chave, pulando.`);
+          break; // pula direto
+        }
+        if (isTransientBusy(err)) {
+          console.warn(
+            `[IA] ${c.provider}/${c.model} ocupado (tentativa ${attempt}):`,
+            err instanceof Error ? err.message : err
+          );
           if (attempt === 1) {
             await sleep(RETRY_DELAY_MS);
             continue;
           }
-          break; // próximo modelo
-        }
-        if (isModelUnavailable(err)) {
-          console.warn(`[IA] ${c.provider}/${c.model} indisponível para esta chave, pulando.`);
           break; // próximo modelo
         }
         throw err; // erro real (chave inválida, prompt, etc.)
@@ -184,10 +221,17 @@ export async function generateText(prompt: string, opts: AiOpts): Promise<AiResu
     tried.push(`${c.model}`);
   }
 
-  if (lastError && !isBusy(lastError) && !isModelUnavailable(lastError)) throw lastError;
+  if (
+    lastError &&
+    !isQuotaOrRateLimit(lastError) &&
+    !isTransientBusy(lastError) &&
+    !isModelUnavailable(lastError)
+  ) {
+    throw lastError;
+  }
 
   throw new AiBusyError(
-    `A IA está sobrecarregada agora (tentei: ${tried.join(", ")}). Espere 1 ou 2 minutos e clique em "Gerar com IA" de novo.`
+    `Todos os modelos tentados estão sem cota ou ocupados agora (${tried.join(", ")}). Espere alguns minutos ou adicione uma chave reserva em ⚙️ Config.`
   );
 }
 
