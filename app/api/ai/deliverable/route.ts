@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenAI } from "@google/genai";
 import { verifyServerAuth } from "@/lib/serverAuth";
+import { generateText, aiErrorResponse } from "@/lib/aiClient";
+
+export const maxDuration = 60;
 
 const BASE_INSTRUCTION = `Você ajuda Lohan Sampaio, criador de conteúdo de Salvador (BA), a planejar conteúdo para Instagram e LinkedIn. Escreva em português do Brasil, direto e natural, sem clichês de marketing. Funções do funil: Atrair (alcançar gente nova), Qualificar (autoridade, explicar), Conectar (identificação, confiança), Vender (oferta, chamada para ação), Comunidade (interação, senso de grupo). Em frentes de pauta social (comunidade LGBTQIAPN+, time de futebol de homens trans), trate as pessoas como protagonistas, com respeito e sem estereótipos.`;
 
@@ -23,37 +25,6 @@ const ENTREGA_INSTRUCAO: Record<string, (tipo: string) => string> = {
   legenda: () =>
     "a legenda do post: primeira linha que prende, corpo curto, chamada para ação ligada à função no funil e de 3 a 6 hashtags relevantes. Para LinkedIn, sem hashtags em excesso",
 };
-
-async function generateDeliverableWithClaude(
-  prompt: string,
-  anthropicKey: string,
-  modelName: string
-) {
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": anthropicKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: modelName,
-      max_tokens: 2000,
-      messages: [{ role: "user", content: prompt }],
-    }),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Erro na API da Anthropic (${res.status}): ${errText}`);
-  }
-
-  const data = await res.json();
-  const textBlock = (data.content || []).find(
-    (b: { type: string; text?: string }) => b.type === "text"
-  );
-  return (textBlock?.text || "").trim();
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -158,41 +129,26 @@ ${campo !== "roteiro" && peca.roteiro ? `Roteiro já aprovado:\n${peca.roteiro}`
 
 Escreva ${ENTREGA_INSTRUCAO[campo](peca.tipo)}. Entregue só o conteúdo, em texto simples com quebras de linha, sem comentários antes ou depois.`;
 
-    if (useClaude) {
-      const textClaude = await generateDeliverableWithClaude(
-        prompt,
-        anthropicKey,
-        anthropicModel
-      );
-      return NextResponse.json({
-        mode: "LIVE_CLAUDE",
-        provider: "claude",
-        text: textClaude,
-      });
-    }
-
-    const ai = new GoogleGenAI({ apiKey: geminiKey });
-    const interaction = await ai.interactions.create({
-      model: geminiModel,
-      input: prompt,
+    const result = await generateText(prompt, {
+      useClaude,
+      geminiKey,
+      anthropicKey,
+      geminiModel,
+      anthropicModel,
+      maxTokens: 2000,
     });
-
-    const text = (interaction.output_text || "").trim();
     return NextResponse.json({
-      mode: "LIVE_GEMINI",
-      provider: "ia",
-      text,
+      mode: result.provider === "claude" ? "LIVE_CLAUDE" : "LIVE_GEMINI",
+      provider: result.provider === "claude" ? "claude" : "ia",
+      model: result.model,
+      usedFallback: result.usedFallback,
+      text: result.text,
     });
   } catch (error: unknown) {
-    console.error("Erro em /api/ai/deliverable:", error);
-    return NextResponse.json(
-      {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Não foi possível gerar o conteúdo com a IA agora.",
-      },
-      { status: 500 }
+    return aiErrorResponse(
+      error,
+      "Não foi possível gerar o conteúdo com a IA agora.",
+      "/api/ai/deliverable"
     );
   }
 }

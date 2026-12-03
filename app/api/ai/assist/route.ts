@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenAI } from "@google/genai";
 import { verifyServerAuth } from "@/lib/serverAuth";
+import { generateText, aiErrorResponse } from "@/lib/aiClient";
+
+export const maxDuration = 60;
 
 const BASE_INSTRUCTION = `Você é o copiloto editorial de Lohan Sampaio, criador de conteúdo e instrutor de Salvador (BA). Escreva sempre em português do Brasil, direto, humano, natural e sem clichês de marketing ou frases robóticas de IA ("No mundo acelerado de hoje", "Descubra como", etc.). Respeite rigorosamente o tom de voz e o segmento de cada frente.`;
 
@@ -12,40 +14,10 @@ async function callModelText(
     anthropicKey: string;
     geminiModel: string;
     anthropicModel: string;
-    jsonMode?: boolean;
   }
 ): Promise<string> {
-  if (opts.useClaude) {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": opts.anthropicKey,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model: opts.anthropicModel,
-        max_tokens: 2500,
-        messages: [{ role: "user", content: prompt }],
-      }),
-    });
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Erro na API da Anthropic (${res.status}): ${errText}`);
-    }
-    const data = await res.json();
-    const textBlock = (data.content || []).find(
-      (b: { type: string; text?: string }) => b.type === "text"
-    );
-    return (textBlock?.text || "").trim();
-  }
-
-  const ai = new GoogleGenAI({ apiKey: opts.geminiKey });
-  const interaction = await ai.interactions.create({
-    model: opts.geminiModel,
-    input: prompt,
-  });
-  return (interaction.output_text || "").trim();
+  const result = await generateText(prompt, { ...opts, maxTokens: 2500 });
+  return result.text;
 }
 
 export async function POST(req: NextRequest) {
@@ -413,15 +385,6 @@ Responda APENAS com um objeto JSON válido neste formato exato:
 
     return NextResponse.json({ error: "Ação desconhecida." }, { status: 400 });
   } catch (error: unknown) {
-    console.error("Erro em /api/ai/assist:", error);
-    return NextResponse.json(
-      {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Erro ao executar o assistente de IA.",
-      },
-      { status: 500 }
-    );
+    return aiErrorResponse(error, "Erro ao executar o assistente de IA.", "/api/ai/assist");
   }
 }

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenAI } from "@google/genai";
 import { verifyServerAuth } from "@/lib/serverAuth";
+import { generateText, aiErrorResponse } from "@/lib/aiClient";
+
+export const maxDuration = 60;
 
 const BASE_INSTRUCTION = `Você ajuda Lohan Sampaio, criador de conteúdo de Salvador (BA), a planejar conteúdo para Instagram e LinkedIn. Escreva em português do Brasil, direto e natural, sem clichês de marketing. Funções do funil: Atrair (alcançar gente nova), Qualificar (autoridade, explicar), Conectar (identificação, confiança), Vender (oferta, chamada para ação), Comunidade (interação, senso de grupo). Em frentes de pauta social (comunidade LGBTQIAPN+, time de futebol de homens trans), trate as pessoas como protagonistas, com respeito e sem estereótipos.`;
 
@@ -24,40 +26,6 @@ interface IdeaRequestPayload {
   abertas: string[];
   descartadas?: string[];
   quantidade: number;
-}
-
-async function generateIdeasWithClaude(
-  prompt: string,
-  anthropicKey: string,
-  modelName: string
-) {
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-api-key": anthropicKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: modelName,
-      max_tokens: 1500,
-      messages: [{ role: "user", content: prompt }],
-    }),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Erro na API da Anthropic (${res.status}): ${errText}`);
-  }
-
-  const data = await res.json();
-  const textBlock = (data.content || []).find(
-    (b: { type: string; text?: string }) => b.type === "text"
-  );
-  const rawText = textBlock?.text || "{}";
-  const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-  const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : rawText);
-  return Array.isArray(parsed.ideias) ? parsed.ideias : [];
 }
 
 export async function POST(req: NextRequest) {
@@ -157,24 +125,14 @@ ${body.descartadas?.length ? body.descartadas.map((d) => `- ${d}`).join("\n") : 
 Gere ${n} ideias de conteúdo novas para esta frente, ligadas ao tema atual e às datas comemorativas próximas quando houver, seguindo as instruções da frente, variando formato e função no funil. Responda só com JSON no formato:
 {"ideias":[{"titulo":"até 90 caracteres","descricao":"2 a 3 frases: o que mostrar e por que funciona","tipo":"Post|Carrossel|Reels|Story|Arte|Artigo","funcao":"Atrair|Qualificar|Conectar|Vender|Comunidade","data":"AAAA-MM-DD sugerida, opcional, use quando a ideia for de uma data comemorativa"}]}`;
 
-    if (useClaude) {
-      const ideiasClaude = await generateIdeasWithClaude(
-        prompt,
-        anthropicKey,
-        anthropicModel
-      );
-      return NextResponse.json({
-        mode: "LIVE_CLAUDE",
-        provider: "claude",
-        ideias: ideiasClaude,
-      });
-    }
-
-    const ai = new GoogleGenAI({ apiKey: geminiKey });
-    const interaction = await ai.interactions.create({
-      model: geminiModel,
-      input: prompt,
-      response_format: {
+    const result = await generateText(prompt, {
+      useClaude,
+      geminiKey,
+      anthropicKey,
+      geminiModel,
+      anthropicModel,
+      maxTokens: 1500,
+      geminiResponseFormat: {
         type: "object",
         properties: {
           ideias: {
@@ -202,25 +160,23 @@ Gere ${n} ideias de conteúdo novas para esta frente, ligadas ao tema atual e à
       },
     });
 
-    const rawText = interaction.output_text || "{}";
+    const rawText = result.text || "{}";
     const cleaned = rawText.replace(/```json|```/g, "").trim();
-    const parsed = JSON.parse(cleaned);
+    const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : cleaned);
 
     return NextResponse.json({
-      mode: "LIVE_GEMINI",
-      provider: "ia",
+      mode: result.provider === "claude" ? "LIVE_CLAUDE" : "LIVE_GEMINI",
+      provider: result.provider === "claude" ? "claude" : "ia",
+      model: result.model,
+      usedFallback: result.usedFallback,
       ideias: Array.isArray(parsed.ideias) ? parsed.ideias : [],
     });
   } catch (error: unknown) {
-    console.error("Erro em /api/ai/ideas:", error);
-    return NextResponse.json(
-      {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Não foi possível gerar ideias com a IA agora.",
-      },
-      { status: 500 }
+    return aiErrorResponse(
+      error,
+      "Não foi possível gerar ideias com a IA agora.",
+      "/api/ai/ideas"
     );
   }
 }
