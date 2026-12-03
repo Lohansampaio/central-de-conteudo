@@ -462,6 +462,616 @@
       "roteiro": "Atendente falando de forma direta e consultiva: 'A conta de luz veio alta esse mês de novo? Muita gente aqui em Salvador não sabe, mas com a Netgool Energia você usa energia solar e ainda ganha desconto na sua internet 100% fibra, de 600 MB a 1 GIGA. Quer ver se já atendemos a sua rua ou prédio?'",
       "notas": "Formato: oferta\nTexto na tela: Energia solar + desconto na internet\nSticker: link\nCTA: Clica no link e consulta no WhatsApp",
       "origem": "n8n"
+    },
+    {
+      "id": "plandez-T02-2026-12-03",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "T02 · O que tem na mochila do técnico",
+      "data": "2026-12-03",
+      "status": "Roteiro",
+      "funcao": "Conectar",
+      "notas": "Planejamento dez/2026 · T02. O que filmar: Técnico abre a mochila no banco da van e mostra as ferramentas em cortes rápidos.",
+      "roteiro": "Escada, conector, roteador… e paciência, que é o mais importante.",
+      "horario": "08:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-D03-2026-12-03",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "D03 · Reiniciar do jeito certo",
+      "data": "2026-12-03",
+      "status": "Roteiro",
+      "funcao": "Qualificar",
+      "notas": "Planejamento dez/2026 · D03. O que filmar: Passo a passo: tirar da tomada, contar 30 segundos e ligar de novo.",
+      "roteiro": "Tira da tomada, conta até 30 e liga de novo. Pronto.",
+      "horario": "12:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-C03-2026-12-03",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "C03 · Home office na Pituba",
+      "data": "2026-12-03",
+      "status": "Roteiro",
+      "funcao": "Conectar",
+      "notas": "Planejamento dez/2026 · C03. O que filmar: Morador de prédio trabalhando de casa com videochamada. Se não tiver morador, trocar por outra dica (ex.: D01 Wi-Fi para a visita).",
+      "roteiro": "Trabalho de casa e nunca perdi uma reunião.",
+      "horario": "16:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-F04-2026-12-03",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "F04 · Que novela antiga você reveria?",
+      "data": "2026-12-03",
+      "status": "Roteiro",
+      "funcao": "Comunidade",
+      "notas": "Planejamento dez/2026 · F04. O que filmar: Enquete com duas novelas clássicas do Globoplay.",
+      "roteiro": "Se pudesse rever uma novela, qual seria?",
+      "horario": "20:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "enquete",
+        "texto": "Qual novela você reveria?\n[novela 1]\n[novela 2]"
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-X02-2026-12-04",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "X02 · Seu dezembro em Salvador",
+      "data": "2026-12-04",
+      "status": "Roteiro",
+      "funcao": "Comunidade",
+      "notas": "Planejamento dez/2026 · X02. O que filmar: Bom dia da equipe com a pergunta do dia + caixinha; repostar respostas. Combina com o post 02 do feed.",
+      "roteiro": "Dezembro chegou! O que não pode faltar no seu dezembro em Salvador?",
+      "horario": "08:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "caixinha",
+        "texto": "O que não pode faltar no seu dezembro em Salvador?"
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-D05-2026-12-04",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "D05 · Senha forte de verdade",
+      "data": "2026-12-04",
+      "status": "Roteiro",
+      "funcao": "Qualificar",
+      "notas": "Planejamento dez/2026 · D05. O que filmar: Atendente mostra a ideia de frase-senha: fácil de lembrar e difícil de adivinhar.",
+      "roteiro": "Senha boa é frase, não é nome do cachorro com 123.",
+      "horario": "12:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-P07-2026-12-04",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "P07 · Qual plano é o seu?",
+      "data": "2026-12-04",
+      "status": "Roteiro",
+      "funcao": "Vender",
+      "notas": "Planejamento dez/2026 · P07. O que filmar: Atendente faz 3 perguntas com enquete: quantas pessoas moram aí, usa muito a TV, quer saúde no plano? (3 stories)",
+      "roteiro": "Responde aqui e eu te digo qual é o seu plano.",
+      "horario": "16:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "enquete",
+        "texto": "Quantas pessoas moram aí?\n1 a 2\n3 ou mais"
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-F01-2026-12-04",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "F01 · Indicação da sexta",
+      "data": "2026-12-04",
+      "status": "Roteiro",
+      "funcao": "Comunidade",
+      "notas": "Planejamento dez/2026 · F01. O que filmar: Um colaborador indica um filme ou série do Globoplay/Telecine ou da Netgool TV. Conferir o catálogo da semana.",
+      "roteiro": "Minha indicação para o fim de semana é [título].",
+      "horario": "20:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-T01-2026-12-07",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "T01 · Bom dia de campo",
+      "data": "2026-12-07",
+      "status": "Roteiro",
+      "funcao": "Conectar",
+      "notas": "Planejamento dez/2026 · T01. O que filmar: Técnico fecha a porta da van, ajeita o EPI e olha para a câmera antes de sair. Trocar de técnico a cada vez.",
+      "roteiro": "Bom dia, Salvador! Hoje são [número] instalações. Bora?",
+      "horario": "08:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-D21-2026-12-07",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "D21 · Você sabia? A luz na fibra",
+      "data": "2026-12-07",
+      "status": "Roteiro",
+      "funcao": "Qualificar",
+      "notas": "Planejamento dez/2026 · D21. O que filmar: Curiosidade: a informação viaja como luz dentro da fibra.",
+      "roteiro": "A sua série chega na sua casa em forma de luz. Sabia?",
+      "horario": "12:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-P02-2026-12-07",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "P02 · Plano Energia Verde em 20 segundos",
+      "data": "2026-12-07",
+      "status": "Roteiro",
+      "funcao": "Vender",
+      "notas": "Planejamento dez/2026 · P02. O que filmar: Atendente explica: 700 MEGA, TV em 4 telas e R$ 30 de desconto todo mês (contas de luz acima de R$ 200). Confirmar preço com o comercial.",
+      "roteiro": "Energia Verde: 700 MEGA, TV em quatro telas e R$ 30 de desconto todo mês. R$ 119,90.",
+      "horario": "16:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "link",
+        "texto": "WhatsApp (71) 99906-9100"
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-K01-2026-12-07",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "K01 · Depoimento da semana",
+      "data": "2026-12-07",
+      "status": "Roteiro",
+      "funcao": "Conectar",
+      "notas": "Planejamento dez/2026 · K01. O que filmar: História de cliente com as perguntas abertas do Guia de Tom de Voz e termo de imagem assinado. Gravar fora da casa do cliente.",
+      "roteiro": "(fala espontânea do cliente)",
+      "horario": "20:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-X03-2026-12-08",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "X03 · 08/12 · Feriado municipal",
+      "data": "2026-12-08",
+      "status": "Roteiro",
+      "funcao": "Comunidade",
+      "notas": "Planejamento dez/2026 · X03. O que filmar: Aviso curto de funcionamento no feriado, só com o horário confirmado pela gerência.",
+      "roteiro": "Hoje é feriado em Salvador. Olha como fica o nosso atendimento.",
+      "horario": "08:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-D06-2026-12-08",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "D06 · WhatsApp protegido",
+      "data": "2026-12-08",
+      "status": "Roteiro",
+      "funcao": "Qualificar",
+      "notas": "Planejamento dez/2026 · D06. O que filmar: Tela gravada: Configurações > Conta > Verificação em duas etapas.",
+      "roteiro": "Faz isso hoje e ninguém clona o seu WhatsApp.",
+      "horario": "12:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-C01-2026-12-08",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "C01 · Shaft antes e depois",
+      "data": "2026-12-08",
+      "status": "Roteiro",
+      "funcao": "Qualificar",
+      "notas": "Planejamento dez/2026 · C01. O que filmar: Técnico mostra um shaft organizado pela Netgool. Só com autorização do síndico e sem identificar o prédio.",
+      "roteiro": "Isso aqui era assim. Olha como ficou.",
+      "horario": "16:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-H01-2026-12-08",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "H01 · Versão Natal do 'já reiniciou?'",
+      "data": "2026-12-08",
+      "status": "Roteiro",
+      "funcao": "Atrair",
+      "notas": "Planejamento dez/2026 · H01. O que filmar: Encenação com a equipe: o pisca-pisca e o roteador disputando a mesma tomada.",
+      "roteiro": "Já tirou o pisca-pisca da tomada do roteador? … Voltou, né?",
+      "horario": "20:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-T04-2026-12-09",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "T04 · Adivinha o bairro",
+      "data": "2026-12-09",
+      "status": "Roteiro",
+      "funcao": "Comunidade",
+      "notas": "Planejamento dez/2026 · T04. O que filmar: Take de uma rua da cobertura sem placa. Enquete com 2 bairros; revelar no story seguinte.",
+      "roteiro": "Onde é que o técnico tá agora? Vota aí.",
+      "horario": "08:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "enquete",
+        "texto": "Onde o técnico está?\n[bairro 1]\n[bairro 2]"
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-D14-2026-12-09",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "D14 · Por que fibra é mais estável",
+      "data": "2026-12-09",
+      "status": "Roteiro",
+      "funcao": "Qualificar",
+      "notas": "Planejamento dez/2026 · D14. O que filmar: Explicação simples, sem citar concorrente: fibra é menos sensível a chuva e interferência.",
+      "roteiro": "Choveu e a internet continuou? É a fibra.",
+      "horario": "12:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-P03-2026-12-09",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "P03 · Bem Estar 700 em 20 segundos",
+      "data": "2026-12-09",
+      "status": "Roteiro",
+      "funcao": "Vender",
+      "notas": "Planejamento dez/2026 · P03. O que filmar: Atendente explica: internet com telemedicina (Clínica Online), desconto em farmácia e seguro. Confirmar preço com o comercial.",
+      "roteiro": "Bem Estar 700: internet com médico especialista no celular, por R$ 129,90.",
+      "horario": "16:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "link",
+        "texto": "WhatsApp (71) 99906-9100"
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-E07-2026-12-09",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "E07 · Globoplay na TV",
+      "data": "2026-12-09",
+      "status": "Roteiro",
+      "funcao": "Vender",
+      "notas": "Planejamento dez/2026 · E07. O que filmar: Tela inicial do Globoplay e do Telecine na TV da sede, mostrando o catálogo da semana.",
+      "roteiro": "Olha o que tem no Globoplay essa semana.",
+      "horario": "20:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-T06-2026-12-10",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "T06 · Chegada no prédio",
+      "data": "2026-12-10",
+      "status": "Roteiro",
+      "funcao": "Conectar",
+      "notas": "Planejamento dez/2026 · T06. O que filmar: Técnico se identifica na portaria com crachá, sem mostrar nome do prédio nem do porteiro sem autorização.",
+      "roteiro": "Primeiro a gente se apresenta na portaria. O respeito ao prédio começa aqui.",
+      "horario": "08:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-D04-2026-12-10",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "D04 · Por que o quarto do fundo pega menos",
+      "data": "2026-12-10",
+      "status": "Roteiro",
+      "funcao": "Qualificar",
+      "notas": "Planejamento dez/2026 · D04. O que filmar: Atendente aponta os vilões do Wi-Fi: paredes grossas, espelhos e aquário.",
+      "roteiro": "Espelho e aquário atrapalham o sinal. Sabia?",
+      "horario": "12:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-C02-2026-12-10",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "C02 · Síndico conta",
+      "data": "2026-12-10",
+      "status": "Roteiro",
+      "funcao": "Conectar",
+      "notas": "Planejamento dez/2026 · C02. O que filmar: Depoimento de síndico cliente sobre menos reclamação de internet no prédio. Perguntas abertas, sem roteiro.",
+      "roteiro": "(fala espontânea do síndico)",
+      "horario": "16:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-F07-2026-12-10",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "F07 · Duelo de indicação",
+      "data": "2026-12-10",
+      "status": "Roteiro",
+      "funcao": "Comunidade",
+      "notas": "Planejamento dez/2026 · F07. O que filmar: Técnico e atendente defendem um filme cada; enquete decide.",
+      "roteiro": "Eu indico esse. Ele indica aquele. Vocês decidem.",
+      "horario": "20:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "enquete",
+        "texto": "Qual vocês assistem?\n[filme 1]\n[filme 2]"
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-B02-2026-12-11",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "B02 · O café da Netgool",
+      "data": "2026-12-11",
+      "status": "Roteiro",
+      "funcao": "Conectar",
+      "notas": "Planejamento dez/2026 · B02. O que filmar: Quem faz o café, quem toma, a resenha antes de abrir o atendimento.",
+      "roteiro": "Antes do primeiro atendimento, tem o primeiro café.",
+      "horario": "08:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-D20-2026-12-11",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "D20 · Você sabia? Data Center",
+      "data": "2026-12-11",
+      "status": "Roteiro",
+      "funcao": "Qualificar",
+      "notas": "Planejamento dez/2026 · D20. O que filmar: O que é um Data Center em 15 segundos, com a sede ao fundo.",
+      "roteiro": "Data Center é a casa de máquinas da sua internet.",
+      "horario": "12:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-P04-2026-12-11",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "P04 · Bem Estar 800 em 20 segundos",
+      "data": "2026-12-11",
+      "status": "Roteiro",
+      "funcao": "Vender",
+      "notas": "Planejamento dez/2026 · P04. O que filmar: Atendente destaca o Pronto Atendimento Online 24h. Confirmar preço com o comercial.",
+      "roteiro": "No Bem Estar 800 você fala com médico 24 horas. R$ 139,90.",
+      "horario": "16:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "link",
+        "texto": "WhatsApp (71) 99906-9100"
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-F01-2026-12-11",
+      "frente": "netgool",
+      "tipo": "Story",
+      "titulo": "F01 · Indicação da sexta",
+      "data": "2026-12-11",
+      "status": "Roteiro",
+      "funcao": "Comunidade",
+      "notas": "Planejamento dez/2026 · F01. O que filmar: Um colaborador indica um filme ou série do Globoplay/Telecine ou da Netgool TV. Conferir o catálogo da semana.",
+      "roteiro": "Minha indicação para o fim de semana é [título].",
+      "horario": "20:00",
+      "midia": "gravacao",
+      "sticker": {
+        "tipo": "nenhum",
+        "texto": ""
+      },
+      "obs": "Gravar sem dados de cliente na tela e com autorização de imagem.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-reel-bemestar",
+      "frente": "netgool",
+      "tipo": "Reels",
+      "titulo": "Post 06 · Bem Estar: no recesso a maioria dos consultórios fecha (atendente real)",
+      "data": "2026-12-14",
+      "status": "Produção",
+      "funcao": "Vender",
+      "notas": "Gravado em 03/12. Recepção da sede, árvore de Natal ao fundo se tiver. Tela da videochamada simulada ou inserida na edição (sem médico ou paciente real).",
+      "roteiro": "Take 1 (gancho): Dezembro chegou e a maioria dos consultórios fecha pras festas, né?\nTake 2 (mostra o celular com videochamada): Mas febre e dor de garganta não tiram férias. No Netgool Bem Estar, o médico atende pelo celular.\nTake 3: No Bem Estar 800 tem Pronto Atendimento Online 24 horas. Viajou? O médico vai junto, no seu bolso.\nTake 4 (chamada): Ativa antes das festas. Chama a gente no WhatsApp!\nTexto na tela: NETGOOL BEM ESTAR · TELEMEDICINA 24H",
+      "legenda": "Natal, Réveillon, viagem para a casa da família… e a maioria dos consultórios de portas fechadas. 🩺\n\nCom o Netgool Bem Estar, a telemedicina vai com você. No Bem Estar 800, você tem Pronto Atendimento Online 24h para falar com um médico pelo celular, de onde estiver.\n\nEm caso de emergência grave, procure o pronto-socorro mais próximo. 💚\n\nAtive o Bem Estar antes das festas pelo link da bio ou pelo WhatsApp (71) 99906-9100.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-reel-vlog",
+      "frente": "netgool",
+      "tipo": "Reels",
+      "titulo": "Vlog do técnico: primeiro dia de dezembro",
+      "data": "2026-12-10",
+      "status": "Produção",
+      "funcao": "Conectar",
+      "notas": "Gravado em 03/12. Só rua, van e sede (nada em casa de cliente). Trabalho em altura sempre filmado por um colega. Cortes de 2–4s, legenda por palavra, figurinha de horário em cada momento. Data de postagem a confirmar.",
+      "roteiro": "1. Selfie na van: Bom dia! Primeiro dia de dezembro, e hoje tem ___ instalações. Vem comigo.\n2. POV da janela no trânsito: Dezembro em Salvador já começa com trânsito, rua cheia, comércio enfeitado…\n3. Na rua, apontando para o poste: Antes de chegar na casa do cliente, a internet passa por aqui.\n4. Close do cabo no poste (filmado por colega): Aqui eu tô ___.\n5. Almoço no banco da van: Pausa pro almoço. Hoje é ___.\n6. Fim do dia, tirando o EPI na sede: Missão cumprida: ___ casas conectadas. Amanhã tem mais!",
+      "legenda": "",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-reel-planos",
+      "frente": "netgool",
+      "tipo": "Reels",
+      "titulo": "Qual plano tem a cara da sua casa?",
+      "data": "2026-12-05",
+      "status": "Produção",
+      "funcao": "Vender",
+      "notas": "Gravado em 03/12 junto com o lote de planos. Apoia o post 01 (carrossel de planos). Preços só na legenda, depois de confirmados com o comercial. Data de postagem a confirmar.",
+      "roteiro": "Atendente aponta para a câmera e vai descrevendo:\nMora sozinho e trabalha de casa? Atualize.\nQuer saúde junto? Bem Estar.\nCasa cheia de tela? GIGA.\nFechamento: Me conta como é a sua casa no WhatsApp que eu te digo o seu.",
+      "legenda": "Qual plano Netgool tem a cara da sua casa? 💚\n\nConta pra gente no WhatsApp (71) 99906-9100 quantas pessoas moram aí e o que vocês mais usam: a gente te indica o plano certo.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-feed05",
+      "frente": "netgool",
+      "tipo": "Reels",
+      "titulo": "Post 05 · Condomínios: a portinha do corredor (técnico no shaft)",
+      "data": "2026-12-11",
+      "status": "Roteiro",
+      "funcao": "Qualificar",
+      "notas": "Planejamento: Reels com IA (técnico Netgool, personagem já criado), prompts por cena no Google Omni Flash. Se gravar com técnico real, só com autorização do síndico e sem identificar o prédio. TikTok: O que tem atrás da portinha do corredor do seu prédio? O técnico da Netgool mostra. 🏢",
+      "roteiro": "Cena 1 (6s): o técnico, ao lado da porta fechada do shaft no corredor, aponta para ela: Sabe essa portinha no corredor do seu prédio? Quase ninguém abre.\nCena 2 (8s): ele abre a porta e mostra o shaft organizado, com os cabos presos e etiquetados: É aqui que passa a internet de todos os apartamentos do andar.\nCena 3 (8s): ele aponta uma etiqueta: Na Netgool, cada cabo é mapeado e identificado. A instalação do vizinho não derruba a sua.\nCena 4 (7s): ele fecha a porta e sorri: Prédio organizado é internet estável e manutenção sem dor de cabeça.\nFecho com a logo e o texto na tela “Netgool em Condomínios · fale com a gente”.",
+      "legenda": "Você já abriu a porta do shaft do seu andar? 🏢\n\nÉ ali que passa a internet de todos os apartamentos. Quando a estrutura é bagunçada, basta um técnico mexer no cabo errado para o vizinho ficar sem conexão, bem na hora da reunião.\n\nNa Netgool em Condomínios, os cabos do andar ficam mapeados e identificados, a estrutura fica limpa e segura e a instalação de um morador não derruba a do outro.\n\nO resultado é menos reclamação para o síndico, mais tranquilidade para os moradores e um prédio mais valorizado. Internet para condomínio em Salvador, com respeito à estrutura do seu prédio. 💚\n\nSíndico ou morador: encaminhe este vídeo para o grupo do condomínio e fale com a gente pelo WhatsApp (71) 99906-9100.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-feed10",
+      "frente": "netgool",
+      "tipo": "Reels",
+      "titulo": "Post 10 · WIFI GO nas compras de Natal de última hora",
+      "data": "2026-12-23",
+      "status": "Roteiro",
+      "funcao": "Vender",
+      "notas": "Planejamento: Reels com IA (atendente Netgool, personagem recorrente). Pode ser gravado com atendente real numa rua comercial da cobertura (com autorização de quem aparecer). TikTok: Compra de última hora e o pacote acabando? Cliente Netgool conecta no WIFI GO, Wi-Fi grátis na rua. 🎁📶",
+      "roteiro": "Cena 1 (7s): a atendente, de folga, numa calçada de rua comercial enfeitada para o Natal, com sacolas e o celular na mão: Antevéspera de Natal, lista de presente na mão e o pacote de dados acabando.\nCena 2 (8s): ela sorri e vira o celular para a câmera: Mas eu sou cliente Netgool. Conecto no WIFI GO com os meus dados de assinante.\nCena 3 (7s): ela segura dois presentes, um em cada mão: Esse ou esse? Mando a foto pro grupo da família sem gastar o pacote.\nCena 4 (6s): ela olha para a câmera: Wi-Fi grátis na rua, pra quem é cliente Netgool.\nFecho com a logo e o texto na tela “WIFI GO · rede NETGOOL WIFI GO”.",
+      "legenda": "Antevéspera de Natal, lista de presente na mão e o pacote de dados no fim. Clássico. 😅\n\nÉ agora que você precisa mandar foto do presente para o grupo da família, conferir o tamanho, fazer o Pix e chamar o transporte para voltar com as sacolas.\n\nQuem é cliente Netgool tem o WIFI GO: Wi-Fi grátis nas ruas da área de cobertura. É só procurar a rede NETGOOL WIFI GO e entrar com os seus dados de assinante.\n\nVocê resolve tudo na rua sem gastar o pacote, e o Natal fica mais leve para o bolso. É muito mais que banda larga. 💚\n\nJá é cliente? Na próxima saída, procura a rede e conta aqui onde você conectou. Ainda não é? Chama no link da bio.",
+      "origem": "planejamento-dez"
+    },
+    {
+      "id": "plandez-feed14",
+      "frente": "netgool",
+      "tipo": "Reels",
+      "titulo": "Post 14 · Retrospectiva 2026: você conheceu quem faz a sua internet",
+      "data": "2026-12-30",
+      "status": "Roteiro",
+      "funcao": "Conectar",
+      "notas": "Reels com a equipe real. Capa: frame da equipe reunida (cena 4). Antes de publicar, conferir o número de seguidores do dia. Gravar a cena 4 antes do recesso. TikTok: 2026: o ano em que você conheceu quem faz a sua internet. Obrigado, Salvador! Em 2027 tem mais. 💚",
+      "roteiro": "Montagem com os melhores takes de novembro e dezembro, em cortes de 1 a 2 segundos, com áudio em alta da biblioteca do Instagram.\nCena 1 (4s): atendente para a câmera: Esse ano vocês conheceram a gente de pertinho.\nCena 2 (10s): montagem rápida: técnicos saindo para atendimento, collabs com o @nordesteusou, bastidores de fim de ano, Cobertura Netgool nos bairros e clientes gravados.\nCena 3 (5s): técnico na frente da van: E vocês vieram junto. Passamos de 2 mil seguidores.\nCena 4 (4s): equipe reunida: Obrigado, Salvador. Em 2027 tem mais!\nFecho com a logo.",
+      "legenda": "Em 2026, a sua internet ganhou nome, sotaque e sorriso. 💚\n\nPor muito tempo você conheceu a Netgool pela internet que chega em casa. Esse ano você conheceu também quem faz isso acontecer: o técnico que sai cedo, a atendente que responde a sua dúvida e a turma que cuida de tudo daqui de Salvador.\n\nE vocês vieram junto: assistiram, comentaram, compartilharam e fizeram a gente passar dos 2 mil seguidores. Cada vídeo teve gente daqui, falando com gente daqui.\n\nObrigado por estar com a Netgool em 2026. Em 2027 tem muito mais. 💚\n\nQual foi o vídeo da Netgool que você mais curtiu esse ano? Conta aqui.",
+      "origem": "planejamento-dez"
     }
   ],
   "ideias": [
@@ -795,5 +1405,5 @@
       "pautas": "Bastidores e rostos da nossa ação cultural: mostrar o que rolou na prática, agradecer quem somou e fortalecer os laços de quem esteve junto\n20 de novembro em dupla homenagem: resgatar referências negras e trans que abriram caminho e chamar a rede para citar seus nomes nos comentários\nCuidado que começa antes do 01/12: conversa direta e sem tabu sobre prevenção, acolhimento e onde encontrar testagem gratuita em Salvador\nChamada aberta para fortalecer o Laleska d'Capri: convite objetivo para quem quer apoiar, doar tempo ou colar nas próximas frentes do coletivo"
     }
   },
-  "atualizadoEm": "2026-11-20T15:24:57.183Z"
+  "atualizadoEm": "2026-12-03T05:04:26.174Z"
 }

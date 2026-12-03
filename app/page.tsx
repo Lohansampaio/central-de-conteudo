@@ -377,6 +377,13 @@ export default function CentralDeConteudoPage() {
     }
   }, [view, curFrenteId, curPecaId, cursor]);
 
+  const cloudHasDataRef = useRef({
+    frentes: false,
+    pecas: false,
+    ideias: false,
+    temas: false,
+  });
+
   useEffect(() => {
     const { auth, db } = getFirebaseServices();
     if (!auth || !db) {
@@ -404,7 +411,10 @@ export default function CentralDeConteudoPage() {
             id: d.id,
             ...(d.data() as Omit<Frente, "id">),
           }));
-          if (docs.length > 0) setFrentes(docs);
+          if (docs.length > 0) {
+            cloudHasDataRef.current.frentes = true;
+            setFrentes(docs);
+          }
           setStatusMsg("sincronizado na nuvem");
         }
       );
@@ -416,7 +426,10 @@ export default function CentralDeConteudoPage() {
             id: d.id,
             ...(d.data() as Omit<Peca, "id">),
           }));
-          if (docs.length > 0) setPecas(docs);
+          if (docs.length > 0) {
+            cloudHasDataRef.current.pecas = true;
+            setPecas(docs);
+          }
         }
       );
 
@@ -427,7 +440,10 @@ export default function CentralDeConteudoPage() {
             id: d.id,
             ...(d.data() as Omit<Ideia, "id">),
           }));
-          if (docs.length > 0) setIdeias(docs);
+          if (docs.length > 0) {
+            cloudHasDataRef.current.ideias = true;
+            setIdeias(docs);
+          }
         }
       );
 
@@ -441,7 +457,10 @@ export default function CentralDeConteudoPage() {
               ...(d.data() as Omit<TemaPeriodo, "id">),
             };
           });
-          if (Object.keys(map).length > 0) setTemas(map);
+          if (Object.keys(map).length > 0) {
+            cloudHasDataRef.current.temas = true;
+            setTemas(map);
+          }
         }
       );
 
@@ -535,12 +554,36 @@ export default function CentralDeConteudoPage() {
     if (!db || !user) return;
     try {
       setStatusMsg("salvando na nuvem…");
+      // Se esta coleção ainda estava vazia na nuvem, semeia os demais itens locais junto
+      // para o onSnapshot não apagar o restante da lista da tela ao receber o 1º documento.
+      if (!cloudHasDataRef.current[colName]) {
+        cloudHasDataRef.current[colName] = true;
+        const existingItems: { id: string; [k: string]: unknown }[] =
+          colName === "frentes"
+            ? frentes.map((x) => ({ ...x }))
+            : colName === "pecas"
+            ? pecas.map((x) => ({ ...x }))
+            : colName === "ideias"
+            ? ideias.map((x) => ({ ...x }))
+            : Object.entries(temas).map(([k, x]) => ({ ...x, id: k }));
+        await Promise.all(
+          existingItems
+            .filter((item) => item.id !== obj.id)
+            .map((item) => {
+              const { id: itemId, ...itemRest } = item;
+              return setDoc(doc(db, "users", user.uid, colName, itemId), itemRest, {
+                merge: true,
+              });
+            })
+        );
+      }
       const { id, ...rest } = obj;
       await setDoc(doc(db, "users", user.uid, colName, id), rest, {
         merge: true,
       });
       setStatusMsg("tudo salvo na nuvem");
-    } catch {
+    } catch (err) {
+      console.error(`Erro ao salvar ${colName}/${obj.id} no Firestore:`, err);
       setStatusMsg("salvo no PC");
     }
   };
@@ -1737,31 +1780,45 @@ export default function CentralDeConteudoPage() {
     }
 
     const parsed = JSON.parse(jsonStr);
+
+    // Mescla por ID para que importar um arquivo parcial (ex.: só peças da Netgool)
+    // NUNCA apague peças, ideias, frentes ou temas de outras frentes (ex.: Google Students).
+    const mergeById = <T extends { id: string }>(base: T[], incoming: T[]): T[] => {
+      const map = new Map<string, T>();
+      base.forEach((item) => map.set(item.id, item));
+      incoming.forEach((item) => {
+        if (item && item.id) map.set(item.id, item);
+      });
+      return Array.from(map.values());
+    };
+
     const newFrentes: Frente[] = Array.isArray(parsed.frentes)
-      ? parsed.frentes
+      ? mergeById(frentes, parsed.frentes)
       : frentes;
     const newPecas: Peca[] = Array.isArray(parsed.pecas)
-      ? parsed.pecas
+      ? mergeById(pecas, parsed.pecas)
       : pecas;
     const newIdeias: Ideia[] = Array.isArray(parsed.ideias)
-      ? parsed.ideias
+      ? mergeById(ideias, parsed.ideias)
       : ideias;
 
-    let newTemas: Record<string, TemaPeriodo> = { ...temas };
+    const newTemas: Record<string, TemaPeriodo> = { ...temas };
     if (Array.isArray(parsed.temas)) {
-      newTemas = {};
       parsed.temas.forEach((t: TemaPeriodo & { id?: string }) => {
         const key = t.id || `${t.frente}__${t.periodo}`;
         newTemas[key] = { ...t, id: key };
       });
     } else if (parsed.temas && typeof parsed.temas === "object") {
-      newTemas = parsed.temas;
+      Object.entries(parsed.temas).forEach(([k, v]) => {
+        newTemas[k] = v as TemaPeriodo;
+      });
     }
 
     setFrentes(newFrentes);
     setPecas(newPecas);
     setIdeias(newIdeias);
     setTemas(newTemas);
+    persistSnapshotNow(newFrentes, newPecas, newIdeias, newTemas);
 
     const { db } = getFirebaseServices();
     if (db && user) {
@@ -1774,11 +1831,11 @@ export default function CentralDeConteudoPage() {
         ),
       ]);
       showToast(
-        `Importado e sincronizado: ${newFrentes.length} frentes, ${newPecas.length} peças e ${newIdeias.length} ideias!`
+        `Mesclado e sincronizado na nuvem: ${newFrentes.length} frentes, ${newPecas.length} peças e ${newIdeias.length} ideias!`
       );
     } else {
       showToast(
-        `Importado com sucesso: ${newFrentes.length} frentes, ${newPecas.length} peças e ${newIdeias.length} ideias!`
+        `Mesclado com sucesso: ${newFrentes.length} frentes, ${newPecas.length} peças e ${newIdeias.length} ideias!`
       );
     }
     setPasteJsonText("");
