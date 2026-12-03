@@ -226,6 +226,7 @@ export default function CentralDeConteudoPage() {
   const [armedDeleteFrente, setArmedDeleteFrente] = useState<string | null>(
     null
   );
+  const [editFrenteId, setEditFrenteId] = useState<string | null>(null);
   const [novoLinkUrl, setNovoLinkUrl] = useState<string>("");
   const [novoLinkNome, setNovoLinkNome] = useState<string>("");
 
@@ -863,6 +864,18 @@ export default function CentralDeConteudoPage() {
     });
   };
 
+  // Atalho Ctrl/Cmd + K abre o "Pedir à IA"
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((o) => !o);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const cycleTheme = () => {
     const next =
       theme === "auto" ? "dark" : theme === "dark" ? "light" : "auto";
@@ -889,7 +902,7 @@ export default function CentralDeConteudoPage() {
   const gerarIdeiasIA = async (f: Frente) => {
     if (!isAiConnected) {
       showToast(
-        "A IA não está ligada. Clique em ⚙️ Config para adicionar sua chave do Gemini ou Claude."
+        "A IA não está ligada. Clique nas Configurações (engrenagem no menu) para adicionar sua chave do Gemini ou Claude."
       );
       setSettingsOpen(true);
       return;
@@ -996,7 +1009,7 @@ export default function CentralDeConteudoPage() {
   // 1. Copiloto: Gerar Pacote Completo da Peça (Roteiro + Arte + Legenda de uma vez)
   const gerarPacoteCompletoIA = async (p: Peca) => {
     if (!isAiConnected) {
-      showToast("Conecte sua chave de IA em ⚙️ Config primeiro.");
+      showToast("Conecte sua chave de IA nas Configurações (engrenagem no menu) primeiro.");
       setSettingsOpen(true);
       return;
     }
@@ -1062,7 +1075,7 @@ export default function CentralDeConteudoPage() {
   ) => {
     if (!instrucao.trim()) return;
     if (!isAiConnected) {
-      showToast("Conecte sua chave de IA em ⚙️ Config primeiro.");
+      showToast("Conecte sua chave de IA nas Configurações (engrenagem no menu) primeiro.");
       setSettingsOpen(true);
       return;
     }
@@ -1115,7 +1128,7 @@ export default function CentralDeConteudoPage() {
   // 3. Copiloto: Adaptar / Multiplicar peça para outra Frente e Formato
   const adaptarPecaOutraFrenteIA = async (p: Peca) => {
     if (!isAiConnected) {
-      showToast("Conecte sua chave de IA em ⚙️ Config primeiro.");
+      showToast("Conecte sua chave de IA nas Configurações (engrenagem no menu) primeiro.");
       setSettingsOpen(true);
       return;
     }
@@ -1183,7 +1196,7 @@ export default function CentralDeConteudoPage() {
   // 4. Copiloto: Sugerir Tema e Pautas da Semana/Mês com IA
   const sugerirTemaIA = async (f: Frente) => {
     if (!isAiConnected) {
-      showToast("Conecte sua chave de IA em ⚙️ Config primeiro.");
+      showToast("Conecte sua chave de IA nas Configurações (engrenagem no menu) primeiro.");
       setSettingsOpen(true);
       return;
     }
@@ -1253,7 +1266,7 @@ export default function CentralDeConteudoPage() {
   ) => {
     if (!isAiConnected) {
       showToast(
-        "A IA não está ligada. Clique em ⚙️ Config para adicionar sua chave do Gemini ou Claude."
+        "A IA não está ligada. Clique nas Configurações (engrenagem no menu) para adicionar sua chave do Gemini ou Claude."
       );
       setSettingsOpen(true);
       return;
@@ -1359,7 +1372,7 @@ export default function CentralDeConteudoPage() {
       recognitionRef.current = rec;
       rec.start();
       setCmdRecording(true);
-      showToast("🎤 Microfone ligado! Fale o que rolou na sua semana…");
+      showToast("Microfone ligado! Fale o que rolou na sua semana…");
     } catch {
       showToast("Não foi possível iniciar o microfone.");
     }
@@ -1370,7 +1383,7 @@ export default function CentralDeConteudoPage() {
     const msg = cmdInput.trim();
     if (!msg) return;
     if (!isAiConnected) {
-      showToast("Conecte sua chave do Gemini ou do Claude em ⚙️ Config primeiro.");
+      showToast("Conecte sua chave do Gemini ou do Claude nas Configurações (engrenagem no menu) primeiro.");
       setSettingsOpen(true);
       return;
     }
@@ -1464,7 +1477,7 @@ export default function CentralDeConteudoPage() {
             countT++;
           }
         );
-        if (countT > 0) badges.push(`🎯 ${countT} tema(s) definido(s)`);
+        if (countT > 0) badges.push(`${countT} tema(s) definido(s)`);
       }
 
       // 2. Aplica Peças Atualizadas
@@ -1489,7 +1502,7 @@ export default function CentralDeConteudoPage() {
           putCloud("pecas", { ...merged });
           countUp++;
         });
-        if (countUp > 0) badges.push(`✏️ ${countUp} peça(s) atualizada(s)`);
+        if (countUp > 0) badges.push(`${countUp} peça(s) atualizada(s)`);
       }
 
       // 3. Aplica Novas Peças no Calendário
@@ -1523,7 +1536,7 @@ export default function CentralDeConteudoPage() {
           putCloud("pecas", { ...created });
           countP++;
         });
-        if (countP > 0) badges.push(`📅 +${countP} peça(s) no calendário`);
+        if (countP > 0) badges.push(`+${countP} peça(s) no calendário`);
       }
 
       // 4. Aplica Novas Ideias na Caixa
@@ -1552,7 +1565,7 @@ export default function CentralDeConteudoPage() {
           putCloud("ideias", { ...createdI });
           countI++;
         });
-        if (countI > 0) badges.push(`💡 +${countI} ideia(s) na caixa`);
+        if (countI > 0) badges.push(`+${countI} ideia(s) na caixa`);
       }
 
       setPecas(nextPecas);
@@ -1604,7 +1617,7 @@ export default function CentralDeConteudoPage() {
       undoSnapshot.temas
     );
     setUndoSnapshot(null);
-    showToast("↩️ Última organização da IA desfeita!");
+    showToast("Última organização da IA desfeita!");
   };
 
   // ---------- Drag & Drop ----------
@@ -2101,8 +2114,19 @@ export default function CentralDeConteudoPage() {
               className="has"
               title="Possui conteúdo escrito ou anexos"
             >
-              {attCount > 0 ? `📎${attCount}` : ""}
-              {p.roteiro ? " 📝" : ""}
+              {attCount > 0 ? (
+                <>
+                  <svg className="i" viewBox="0 0 24 24">
+                    <path d="m21 11-8.6 8.6a5 5 0 0 1-7-7L14 4a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.3-2.3L15.5 7" />
+                  </svg>
+                  {attCount}
+                </>
+              ) : null}
+              {p.roteiro ? (
+                <svg className="i" viewBox="0 0 24 24">
+                  <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5" />
+                </svg>
+              ) : null}
             </span>
           ) : null}
         </span>
@@ -2260,7 +2284,7 @@ export default function CentralDeConteudoPage() {
 
         {evs.map((e, idx) => (
           <div key={idx} className="ev" title="Data comemorativa">
-            📅 {e[1]}
+            {e[1]}
           </div>
         ))}
 
@@ -2833,7 +2857,7 @@ export default function CentralDeConteudoPage() {
                 className="btn sm"
                 onClick={() => setSettingsOpen(true)}
               >
-                ⚙️ Configurar chave de IA
+                Configurar chave de IA
               </button>
             </div>
           )}
@@ -2916,7 +2940,7 @@ export default function CentralDeConteudoPage() {
                         >
                           {genBusy["tema-ia-" + f.id]
                             ? "Pensando…"
-                            : "✨ Sugerir"}
+                            : "Sugerir com IA"}
                         </button>
                         <button
                           className="btn sm"
@@ -3166,46 +3190,93 @@ export default function CentralDeConteudoPage() {
   // ---------- Visão: Frentes ----------
   const renderFrentesView = () => (
     <>
-      <p className="fsub" style={{ marginTop: -8 }}>
-        Gerencie o posicionamento, tom de voz, metas semanais e instruções de IA
-        de cada uma das suas frentes.
+      <p className="fsub">
+        Posicionamento, tom de voz, metas e instruções de IA de cada frente.
+        Clique em Editar para ajustar.
       </p>
-      <div className="grid2">
-        {CATS.map((c) => {
-          const fs = byCat(c);
-          if (!fs.length) return null;
-          return (
-            <React.Fragment key={c}>
-              <div className="grouphead">{c}</div>
-              {fs.map((f) => renderFrenteConfigPanel(f, false))}
-            </React.Fragment>
-          );
-        })}
-        <button
-          className="note addf"
-          onClick={() => {
-            const nova: Frente = {
-              id: uid("f"),
-              nome: "Nova frente",
-              categoria: "Projetos",
-              perfil: "",
-              segmento: "",
-              tom: "",
-              cor: "#64748B",
-              metaPosts: 1,
-              metaStories: 2,
-              metaStoriesDia: 0,
-              ritmoTema: "mes",
-              ordem: frentes.length,
-            };
-            saveFrente(nova);
-            showToast("Nova frente criada!");
-          }}
-        >
-          <h3>+ Nova frente</h3>
-          <span className="seg">Adicionar cliente, projeto ou canal</span>
-        </button>
-      </div>
+      {CATS.map((c) => {
+        const fs = byCat(c);
+        if (!fs.length) return null;
+        return (
+          <section key={c} className="flist">
+            <div className="grouphead">
+              {c} <span>{fs.length}</span>
+            </div>
+            {fs.map((f) => {
+              const open = editFrenteId === f.id;
+              return (
+                <div
+                  key={f.id}
+                  className={`frente-row${open ? " open" : ""}`}
+                  style={{ "--c": f.cor } as React.CSSProperties}
+                >
+                  <div className="frente-sum">
+                    <span className="av lg">{ini(f)}</span>
+                    <div className="frente-id">
+                      <b>{f.nome}</b>
+                      <span>
+                        {[f.perfil, f.segmento].filter(Boolean).join(" · ") ||
+                          "Sem perfil e segmento definidos"}
+                      </span>
+                    </div>
+                    <div className="frente-metas">
+                      <span>
+                        <b>{+f.metaPosts || 0}</b> feed/sem
+                      </span>
+                      <span>
+                        <b>{+f.metaStories || 0}</b> stories/sem
+                      </span>
+                      <span>
+                        tema por {f.ritmoTema === "semana" ? "semana" : "mês"}
+                      </span>
+                    </div>
+                    <div className="frente-act">
+                      <button
+                        className="btn sm"
+                        onClick={() => openFrentePage(f.id)}
+                      >
+                        Abrir
+                      </button>
+                      <button
+                        className={`btn sm${open ? " primary" : ""}`}
+                        onClick={() => setEditFrenteId(open ? null : f.id)}
+                        aria-expanded={open}
+                      >
+                        {open ? "Concluir" : "Editar"}
+                      </button>
+                    </div>
+                  </div>
+                  {open ? renderFrenteConfigPanel(f, true) : null}
+                </div>
+              );
+            })}
+          </section>
+        );
+      })}
+      <button
+        className="addf-row"
+        onClick={() => {
+          const nova: Frente = {
+            id: uid("f"),
+            nome: "Nova frente",
+            categoria: "Projetos",
+            perfil: "",
+            segmento: "",
+            tom: "",
+            cor: "#64748B",
+            metaPosts: 1,
+            metaStories: 2,
+            metaStoriesDia: 0,
+            ritmoTema: "mes",
+            ordem: frentes.length,
+          };
+          saveFrente(nova);
+          setEditFrenteId(nova.id);
+          showToast("Nova frente criada!");
+        }}
+      >
+        + Nova frente <span>cliente, projeto ou canal</span>
+      </button>
     </>
   );
 
@@ -3301,7 +3372,7 @@ export default function CentralDeConteudoPage() {
               >
                 {genBusy["tema-ia-" + f.id]
                   ? "Gerando…"
-                  : "✨ Sugerir tema com IA"}
+                  : "Sugerir tema com IA"}
               </button>
             </h2>
             <div className="field">
@@ -3363,7 +3434,7 @@ export default function CentralDeConteudoPage() {
                   style={{ color: "var(--accent)", fontWeight: 600 }}
                   onClick={() => setSettingsOpen(true)}
                 >
-                  <span>Configurar chave em ⚙️ Config</span>
+                  <span>Configurar chave nas Configurações (engrenagem no menu)</span>
                 </button>
               </p>
             )}
@@ -3837,16 +3908,16 @@ export default function CentralDeConteudoPage() {
             }}
           >
             <span className="tag" style={{ marginRight: 2 }}>
-              🪄 Refinar com IA:
+              Refinar com IA:
             </span>
             {[
-              ["⚡ Gancho mais forte", "Melhore a abertura/gancho inicial para prender nos primeiros 3 segundos"],
-              ["✂️ Mais curto e direto", "Enxugue o texto deixando mais direto ao ponto e sem enrolação"],
-              ["🗣️ Mais pessoal e natural", "Deixe com tom de conversa falada em primeira pessoa, bem natural"],
+              ["Gancho mais forte", "Melhore a abertura/gancho inicial para prender nos primeiros 3 segundos"],
+              ["Mais curto e direto", "Enxugue o texto deixando mais direto ao ponto e sem enrolação"],
+              ["Mais pessoal e natural", "Deixe com tom de conversa falada em primeira pessoa, bem natural"],
               ...(campo === "roteiro"
                 ? [
                     [
-                      "📲 Virar sequência de Stories",
+                      "Virar sequência de Stories",
                       "Adapte este conteúdo em uma sequência de 3 a 4 telas de Stories com enquete ou caixa de perguntas",
                     ],
                   ]
@@ -3952,8 +4023,8 @@ export default function CentralDeConteudoPage() {
               title="Gera Roteiro, Prompt de Arte e Legenda de uma só vez"
             >
               {genBusy[p.id + "-fullpack"]
-                ? "✨ Gerando pacote completo…"
-                : "✨ Gerar Tudo (Roteiro + Arte + Legenda)"}
+                ? "Gerando pacote completo…"
+                : "Gerar tudo com IA (roteiro, arte e legenda)"}
             </button>
             <button
               type="button"
@@ -3967,7 +4038,7 @@ export default function CentralDeConteudoPage() {
               }}
               title="Multiplicar e adaptar esta pauta para outra frente (ex.: LinkedIn ou Stories)"
             >
-              🔀 Adaptar para outra frente
+              Adaptar para outra frente
             </button>
           </div>
         </div>
@@ -3981,7 +4052,7 @@ export default function CentralDeConteudoPage() {
             }}
           >
             <h2>
-              🔀 Multiplicar conteúdo para outra frente{" "}
+              Multiplicar conteúdo para outra frente{" "}
               <small>
                 a IA reescreve o roteiro e a legenda no tom de voz da frente de
                 destino
@@ -4041,7 +4112,7 @@ export default function CentralDeConteudoPage() {
                 className={`stab${studioTab === "roteiro" ? " active" : ""}`}
                 onClick={() => setStudioTab("roteiro")}
               >
-                📝 Roteiro & Briefing
+                Roteiro e briefing
                 {p.roteiro ? <span className="ok-dot" /> : null}
               </button>
               {p.tipo !== "Artigo" ? (
@@ -4050,7 +4121,7 @@ export default function CentralDeConteudoPage() {
                   className={`stab${studioTab === "arte" ? " active" : ""}`}
                   onClick={() => setStudioTab("arte")}
                 >
-                  🎨 Arte & Anexos ({anexos.length})
+                  Arte e anexos ({anexos.length})
                   {p.promptArte || anexos.length > 0 ? (
                     <span className="ok-dot" />
                   ) : null}
@@ -4061,7 +4132,7 @@ export default function CentralDeConteudoPage() {
                 className={`stab${studioTab === "legenda" ? " active" : ""}`}
                 onClick={() => setStudioTab("legenda")}
               >
-                💬 Legenda
+                Legenda
                 {p.legenda ? <span className="ok-dot" /> : null}
               </button>
               <button
@@ -4069,7 +4140,7 @@ export default function CentralDeConteudoPage() {
                 className={`stab${studioTab === "resultados" ? " active" : ""}`}
                 onClick={() => setStudioTab("resultados")}
               >
-                📊 Resultados
+                Resultados
                 {(mp.alcance || 0) > 0 ? <span className="ok-dot" /> : null}
               </button>
               <button
@@ -4078,7 +4149,7 @@ export default function CentralDeConteudoPage() {
                 style={{ marginLeft: "auto" }}
                 onClick={() => setStudioTab("tudo")}
               >
-                📄 Ver tudo junto
+                Ver tudo junto
               </button>
             </div>
 
@@ -4228,8 +4299,8 @@ export default function CentralDeConteudoPage() {
                             ) : (
                               <span style={{ fontSize: 11.5, fontWeight: 600 }}>
                                 {att.tipo === "link"
-                                  ? "🔗 Abrir Link"
-                                  : `📄 ${att.tipo}`}
+                                  ? "Abrir link"
+                                  : `${att.tipo}`}
                               </span>
                             )}
                           </div>
@@ -4480,7 +4551,7 @@ export default function CentralDeConteudoPage() {
     temas: "Temas & Pautas",
     frentes: "Frentes & Canais",
     metricas: "Métricas & Desempenho",
-    hoje: "Postar · Lista do dia",
+    hoje: "Hoje · Lista do dia",
   };
 
   const backLabel = () =>
@@ -4496,130 +4567,132 @@ export default function CentralDeConteudoPage() {
       <aside className="side">
         <div className="logo">
           <span className="mark">C</span>
-          <div style={{ flex: 1 }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <b>Central de Conteúdo</b>
             <small>Lohan Akin</small>
           </div>
-          <button
-            className="eye"
-            style={{ position: "static", opacity: 1 }}
-            onClick={cycleTheme}
-            title="Alternar tema claro/escuro"
-          >
-            🌓
-          </button>
         </div>
 
+        <button
+          type="button"
+          className={`sai${cmdOpen ? " on" : ""}`}
+          onClick={() => setCmdOpen(!cmdOpen)}
+          title="Conte o que rolou ou o que precisa planejar e a IA organiza peças, temas e ideias"
+        >
+          <svg className="i" viewBox="0 0 24 24">
+            <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
+            <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+          </svg>
+          <span>Pedir à IA</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
         <nav className="sgroup views" aria-label="Visões">
-          <span className="slabel">Planejar</span>
-          <button
-            className="sitem"
-            style={{
-              background: cmdOpen
-                ? "color-mix(in srgb, #7c4ddb 28%, var(--side-hover))"
-                : "color-mix(in srgb, #7c4ddb 14%, transparent)",
-              border: "1px solid color-mix(in srgb, #7c4ddb 35%, transparent)",
-              marginBottom: 4,
-              opacity: 1,
-            }}
-            onClick={() => setCmdOpen(!cmdOpen)}
-          >
-            <svg className="i" viewBox="0 0 24 24">
-              <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />
-            </svg>
-            Comando Livre IA
-          </button>
-          <button
-            className="sitem"
-            aria-current={
-              view === "semana" || view === "mes" || view === "pipeline"
-            }
-            onClick={() => {
-              setPrevNav(null);
-              setView(homeMode);
-              window.scrollTo(0, 0);
-            }}
-          >
-            <svg className="i" viewBox="0 0 24 24">
-              <path d="M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5" />
-            </svg>
-            Calendário
-          </button>
-          <button
-            className="sitem"
-            aria-current={view === "hoje"}
-            onClick={() => {
-              setPrevNav(null);
-              setView("hoje");
-              window.scrollTo(0, 0);
-            }}
-          >
-            <svg className="i" viewBox="0 0 24 24">
-              <path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
-            </svg>
-            Postar hoje
-          </button>
-          <button
-            className="sitem"
-            aria-current={view === "ideias"}
-            onClick={() => {
-              setPrevNav(null);
-              setView("ideias");
-              window.scrollTo(0, 0);
-            }}
-          >
-            <svg className="i" viewBox="0 0 24 24">
-              <path d="M22 12h-6l-2 3h-4l-2-3H2" />
-              <path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z" />
-            </svg>
-            Caixa de ideias
-            {nvCount > 0 ? <span className="badge">{nvCount}</span> : null}
-          </button>
-          <button
-            className="sitem"
-            aria-current={view === "temas"}
-            onClick={() => {
-              setPrevNav(null);
-              setView("temas");
-              window.scrollTo(0, 0);
-            }}
-          >
-            <svg className="i" viewBox="0 0 24 24">
-              <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" />
-            </svg>
-            Temas
-          </button>
-          <button
-            className="sitem"
-            aria-current={view === "frentes"}
-            onClick={() => {
-              setPrevNav(null);
-              setView("frentes");
-              window.scrollTo(0, 0);
-            }}
-          >
-            <svg className="i" viewBox="0 0 24 24">
-              <path d="M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5M2 18l10 5 10-5" />
-            </svg>
-            Frentes
-          </button>
-          <button
-            className="sitem"
-            aria-current={view === "metricas"}
-            onClick={() => {
-              setPrevNav(null);
-              setView("metricas");
-              window.scrollTo(0, 0);
-            }}
-          >
-            <svg className="i" viewBox="0 0 24 24">
-              <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-            </svg>
-            Métricas
-          </button>
+          {(
+            [
+              {
+                id: "cal",
+                label: "Calendário",
+                current: view === "semana" || view === "mes" || view === "pipeline",
+                go: () => setView(homeMode),
+                icon: (
+                  <>
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M3 10h18M8 3v4M16 3v4" />
+                  </>
+                ),
+              },
+              {
+                id: "hoje",
+                label: "Hoje",
+                current: view === "hoje",
+                go: () => setView("hoje"),
+                icon: (
+                  <>
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m8.5 12 2.5 2.5 4.5-5" />
+                  </>
+                ),
+              },
+              {
+                id: "ideias",
+                label: "Caixa de ideias",
+                current: view === "ideias",
+                go: () => setView("ideias"),
+                badge: nvCount,
+                icon: (
+                  <>
+                    <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+                    <path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z" />
+                  </>
+                ),
+              },
+              {
+                id: "temas",
+                label: "Temas",
+                current: view === "temas",
+                go: () => setView("temas"),
+                icon: (
+                  <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" />
+                ),
+              },
+              {
+                id: "metricas",
+                label: "Métricas",
+                current: view === "metricas",
+                go: () => setView("metricas"),
+                icon: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+              },
+            ] as {
+              id: string;
+              label: string;
+              current: boolean;
+              go: () => void;
+              badge?: number;
+              icon: React.ReactNode;
+            }[]
+          ).map((it) => (
+            <button
+              key={it.id}
+              className="sitem"
+              aria-current={it.current}
+              onClick={() => {
+                setPrevNav(null);
+                it.go();
+                window.scrollTo(0, 0);
+              }}
+            >
+              <svg className="i" viewBox="0 0 24 24">
+                {it.icon}
+              </svg>
+              {it.label}
+              {it.badge ? <span className="badge">{it.badge}</span> : null}
+            </button>
+          ))}
         </nav>
 
         <div className="fronts">
+          <div className="fhead-side">
+            <span>Frentes</span>
+            <button
+              type="button"
+              className={`sicon${view === "frentes" ? " on" : ""}`}
+              onClick={() => {
+                setPrevNav(null);
+                setView("frentes");
+                window.scrollTo(0, 0);
+              }}
+              title="Gerenciar frentes"
+              aria-label="Gerenciar frentes"
+            >
+              <svg className="i" viewBox="0 0 24 24">
+                <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+                <circle cx="16" cy="6" r="2" />
+                <circle cx="10" cy="12" r="2" />
+                <circle cx="18" cy="18" r="2" />
+              </svg>
+            </button>
+          </div>
           {CATS.map((c) => {
             const fs = byCat(c);
             if (!fs.length) return null;
@@ -4631,7 +4704,6 @@ export default function CentralDeConteudoPage() {
                   title={`Mostrar ou esconder ${c} nos calendários`}
                 >
                   {c}
-                  <span>{fs.length}</span>
                 </button>
                 {fs.map((f) => (
                   <div
@@ -4668,29 +4740,45 @@ export default function CentralDeConteudoPage() {
         </div>
 
         <div className="sfoot">
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 6,
-            }}
+          <span
+            className="sync-pill"
+            title={statusMsg || undefined}
           >
-            <span className="sync-pill">
-              <span
-                className={`sync-dot${syncMode === "online" ? "" : " local"}`}
-              />
-              {syncMode === "online" ? "Nuvem" : "Salvo no PC"}
-            </span>
-            <button
-              className="sitem"
-              style={{ width: "auto", padding: "4px 8px", fontSize: 11.5 }}
-              onClick={() => setSettingsOpen(true)}
-            >
-              ⚙️ Config
-            </button>
+            <span
+              className={`sync-dot${syncMode === "online" ? "" : " local"}`}
+            />
+            {syncMode === "online" ? "Sincronizado" : "Salvo no PC"}
+          </span>
+          <span style={{ flex: 1 }} />
+          <button
+            type="button"
+            className="sicon"
+            onClick={cycleTheme}
+            title={`Tema: ${
+              theme === "auto" ? "automático" : theme === "dark" ? "escuro" : "claro"
+            } (clique para trocar)`}
+            aria-label="Alternar tema"
+          >
+            <svg className="i" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="sicon"
+            onClick={() => setSettingsOpen(true)}
+            title="Configurações"
+            aria-label="Configurações"
+          >
+            <svg className="i" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+            </svg>
+          </button>
+          <div id="savemsg" className="sr-only">
+            {statusMsg}
           </div>
-          <div id="savemsg">{statusMsg}</div>
         </div>
       </aside>
 
@@ -4795,7 +4883,7 @@ export default function CentralDeConteudoPage() {
                   : view === "metricas"
                   ? "Métricas e desempenho"
                   : view === "hoje"
-                  ? "O que postar"
+                  ? "O que postar hoje"
                   : view === "temas"
                   ? "Temas de " + periodLabelWeek()
                   : periodLabel()}
@@ -4878,14 +4966,6 @@ export default function CentralDeConteudoPage() {
                   Nova peça
                 </button>
               )}
-              <button
-                type="button"
-                className="btn gen"
-                onClick={() => setCmdOpen(!cmdOpen)}
-                title="Despeje o que aconteceu na sua semana e deixe a IA organizar temas, peças e ideias"
-              >
-                ✨ Comando Livre IA
-              </button>
             </div>
           </div>
         )}
@@ -4896,11 +4976,10 @@ export default function CentralDeConteudoPage() {
             <div className="dhead">
               <div>
                 <h2 style={{ fontSize: 15 }}>
-                  ✨ Comando Livre & Despejo de Rotina{" "}
+                  Pedir à IA{" "}
                   <small>
-                    conte o que rolou na sua semana ou o que precisa planejar — a
-                    IA cria as peças, define os temas e abastece as ideias
-                    sozinha
+                    Conte o que rolou na semana ou o que precisa planejar. A IA
+                    cria as peças, define os temas e abastece a caixa de ideias.
                   </small>
                 </h2>
               </div>
@@ -4911,7 +4990,7 @@ export default function CentralDeConteudoPage() {
                     className="btn sm"
                     onClick={desfazerUltimoComando}
                   >
-                    ↩️ Desfazer última ação
+                    Desfazer última ação
                   </button>
                 ) : null}
                 {cmdHistory.length > 0 ? (
@@ -4928,7 +5007,7 @@ export default function CentralDeConteudoPage() {
                   className="btn sm"
                   onClick={() => setCmdOpen(false)}
                 >
-                  Fechar ✕
+                  Fechar
                 </button>
               </div>
             </div>
@@ -4953,7 +5032,7 @@ export default function CentralDeConteudoPage() {
             ) : (
               <div className="filter-pills">
                 <span className="tag" style={{ marginRight: 4 }}>
-                  Exemplos rápidos:
+                  Exemplos
                 </span>
                 {[
                   "Essa semana dei aula na Infinity, tive reunião do Conta que Soma e quero movimentar o LinkedIn e o Google Students. Defina os temas e agende as peças da semana.",
@@ -4986,16 +5065,7 @@ export default function CentralDeConteudoPage() {
                   }
                 }}
                 placeholder="Ex.: Essa semana aconteceu X e Y na minha rotina. Crie um post no LinkedIn na terça, um Reels no Google Students na quinta com roteiro pronto, defina o tema da semana e jogue 3 ideias na caixa… (Ctrl+Enter para enviar)"
-                style={{
-                  flex: 1,
-                  minWidth: 260,
-                  minHeight: 68,
-                  border: "1px solid var(--line)",
-                  background: "var(--bg)",
-                  borderRadius: 10,
-                  padding: "10px 12px",
-                  resize: "vertical",
-                }}
+                className="cmd-input"
               />
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <button
@@ -5004,7 +5074,7 @@ export default function CentralDeConteudoPage() {
                   onClick={toggleMicDictation}
                   title="Falar pelo microfone (Ditado por voz em português)"
                 >
-                  {cmdRecording ? "⏹️ Ouvindo… (Parar)" : "🎤 Falar (Voz)"}
+                  {cmdRecording ? "Ouvindo… parar" : "Falar"}
                 </button>
                 <button
                   type="submit"
@@ -5012,8 +5082,8 @@ export default function CentralDeConteudoPage() {
                   disabled={Boolean(genBusy["cmd-ia"]) || !cmdInput.trim()}
                 >
                   {genBusy["cmd-ia"]
-                    ? "Organizando Central…"
-                    : "Organizar na Central ✨"}
+                    ? "Organizando…"
+                    : "Organizar na Central"}
                 </button>
               </div>
             </form>
@@ -5420,7 +5490,7 @@ export default function CentralDeConteudoPage() {
                   ⬇️ Exportar Backup (.json)
                 </button>
                 <label className="btn primary" style={{ cursor: "pointer" }}>
-                  ⬆️ Importar Arquivo (.json ou .html)
+                  Importar arquivo (.json ou .html)
                   <input
                     type="file"
                     accept=".json,.html"

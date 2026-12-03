@@ -26,7 +26,7 @@ export default function StoryFields({
   return (
     <section className="box story-fields">
       <h2>
-        📱 Postagem do story <small>aparece na sua lista do dia e no player do time</small>
+        Postagem do story <small>aparece na sua lista do dia e no player do time</small>
       </h2>
       <div className="row">
         <div className="field">

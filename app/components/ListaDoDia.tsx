@@ -143,7 +143,7 @@ export default function ListaDoDia({
                       ) : null}
                     </div>
                   ) : null}
-                  {p.obs ? <div className="hoje-obs">⚠️ {p.obs}</div> : null}
+                  {p.obs ? <div className="hoje-obs">{p.obs}</div> : null}
                 </div>
                 <div className="hoje-acoes">
                   {arquivo ? (
