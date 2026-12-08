@@ -60,6 +60,29 @@ type ViewType =
 type StudioTab = "roteiro" | "arte" | "legenda" | "resultados" | "tudo";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const DIAS_EXTENSO = [
+  "domingo",
+  "segunda",
+  "terça",
+  "quarta",
+  "quinta",
+  "sexta",
+  "sábado",
+];
+const MESES_CURTOS = [
+  "jan",
+  "fev",
+  "mar",
+  "abr",
+  "mai",
+  "jun",
+  "jul",
+  "ago",
+  "set",
+  "out",
+  "nov",
+  "dez",
+];
 const fmt = (d: Date) =>
   `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const parse = (s: string) => {
@@ -138,6 +161,7 @@ export default function CentralDeConteudoPage() {
   const [studioTab, setStudioTab] = useState<StudioTab>("roteiro");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [quickFrenteFilter, setQuickFrenteFilter] = useState<string>("all");
+  const [temaInlineOpen, setTemaInlineOpen] = useState<boolean>(false);
   const [prevNav, setPrevNav] = useState<{
     view: ViewType;
     cur: string | null;
@@ -1992,6 +2016,7 @@ export default function CentralDeConteudoPage() {
   const openFrentePage = (fid: string) => {
     setPrevNav(null);
     setArmedDeleteFrente(null);
+    setTemaInlineOpen(false);
     setView("frente");
     setCurFrenteId(fid);
     window.scrollTo(0, 0);
@@ -2318,6 +2343,9 @@ export default function CentralDeConteudoPage() {
     const tg = new Set(fs.flatMap((f) => f.datas || []));
     const evs = DATAS.filter(([m, , t]) => m === md && t.some((x) => tg.has(x)));
 
+    const accentColor = frId ? fr(frId).cor : undefined;
+    const isToday = d === todayS;
+
     return (
       <section
         key={d}
@@ -2329,14 +2357,24 @@ export default function CentralDeConteudoPage() {
           if (dragOverDate === d) setDragOverDate(null);
         }}
         onDrop={(e) => handleDropOnDate(e, d)}
-        className={`day${d === todayS ? " today" : ""}${
+        className={`day${isToday ? " today" : ""}${
           d < todayS ? " past" : ""
         }${dragOverDate === d ? " drag-over" : ""}`}
+        style={
+          accentColor
+            ? ({ "--c": accentColor } as React.CSSProperties)
+            : undefined
+        }
         aria-label={`${DIAS[i]} ${dd.getDate()}`}
       >
         <header>
-          <b>{DIAS[i]}</b>
-          <span>{pad(dd.getDate())}</span>
+          <b>
+            {DIAS[i]}
+            {isToday ? " · hoje" : ""}
+          </b>
+          <small>
+            {dd.getDate()} {MESES_CURTOS[dd.getMonth()]}
+          </small>
         </header>
 
         {evs.map((e, idx) => (
@@ -2365,10 +2403,16 @@ export default function CentralDeConteudoPage() {
           </div>
         ) : null}
 
-        {ps.map((p) => renderCard(p, false))}
+        {ps.length > 0 ? (
+          ps.map((p) => renderCard(p, false))
+        ) : evs.length === 0 ? (
+          <span className="day-empty">
+            {isToday ? "Nada agendado" : "—"}
+          </span>
+        ) : null}
 
         <button className="add" onClick={() => openNewPecaModal(d, frId)}>
-          + adicionar
+          {isToday ? "+ Criar peça" : "+ Adicionar"}
         </button>
       </section>
     );
@@ -2384,6 +2428,20 @@ export default function CentralDeConteudoPage() {
       (f) =>
         !hidden.has(f.id) &&
         (quickFrenteFilter === "all" || f.id === quickFrenteFilter)
+    );
+
+    const todayDateObj = parse(todayS);
+    const todayExtenso = `${DIAS_EXTENSO[todayDateObj.getDay()]}, ${todayDateObj.getDate()} de ${
+      MESES[todayDateObj.getMonth()]
+    } de ${todayDateObj.getFullYear()}`;
+    const overdueVisible = pecas
+      .filter((p) => visible(p) && isLate(p))
+      .sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
+    const todayAllVisible = pecas.filter(
+      (p) => visible(p) && p.data === todayS
+    );
+    const todayPendingVisible = todayAllVisible.filter(
+      (p) => !DONE.includes(p.status)
     );
 
     let tot = 0;
@@ -2433,6 +2491,123 @@ export default function CentralDeConteudoPage() {
 
     return (
       <>
+        <section className="today-hero">
+          <div className="today-hero-head">
+            <div>
+              <h2>Hoje · {todayExtenso}</h2>
+              <p>
+                {overdueVisible.length > 0
+                  ? `${overdueVisible.length} atrasada${overdueVisible.length > 1 ? "s" : ""}`
+                  : "Nenhuma atrasada"}
+                {" · "}
+                {todayAllVisible.length > 0
+                  ? `${todayAllVisible.length} agendada${todayAllVisible.length > 1 ? "s" : ""} para hoje`
+                  : "nada agendado para hoje ainda"}
+                {" · "}
+                {fs.length} frente{fs.length === 1 ? "" : "s"} visível
+                {fs.length === 1 ? "" : "is"}
+              </p>
+            </div>
+            <div className="today-hero-actions">
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => openNewPecaModal(todayS)}
+              >
+                + Nova peça para hoje
+              </button>
+              <button
+                type="button"
+                className="btn-light"
+                onClick={() => setView("hoje")}
+              >
+                Lista de stories →
+              </button>
+            </div>
+          </div>
+
+          <div className="todo-list">
+            {overdueVisible.slice(0, 3).map((p) => (
+              <div key={p.id} className="todo-item">
+                <span className="hero-pill">
+                  ⚠ Atrasada · {dayLabel(p.data)}
+                </span>
+                <b>
+                  {p.titulo}
+                  <span className="todo-meta">· {fr(p.frente).nome}</span>
+                </b>
+                <button
+                  type="button"
+                  className="btn-light"
+                  onClick={() => openEditPeca(p)}
+                >
+                  Abrir roteiro →
+                </button>
+              </div>
+            ))}
+            {overdueVisible.length > 3 ? (
+              <div className="todo-item">
+                <span className="hero-pill empty">
+                  +{overdueVisible.length - 3} atrasadas
+                </span>
+                <b>Veja as demais entregas pendentes na fila abaixo</b>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => {
+                    setView("pipeline");
+                    setHomeMode("pipeline");
+                  }}
+                >
+                  Abrir pipeline →
+                </button>
+              </div>
+            ) : null}
+            {todayPendingVisible.slice(0, 3).map((p) => (
+              <div key={p.id} className="todo-item">
+                <span className="hero-pill today-pill">Hoje · {p.tipo}</span>
+                <b>
+                  {p.titulo}
+                  <span className="todo-meta">· {fr(p.frente).nome}</span>
+                </b>
+                <button
+                  type="button"
+                  className="btn-light"
+                  onClick={() => openEditPeca(p)}
+                >
+                  Abrir peça →
+                </button>
+              </div>
+            ))}
+            {todayAllVisible.length === 0 ? (
+              <div className="todo-item">
+                <span className="hero-pill empty">Hoje · vazio</span>
+                <b>
+                  Nada agendado para {pad(todayDateObj.getDate())}/
+                  {pad(todayDateObj.getMonth() + 1)} — criar a peça que falta?
+                </b>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => openNewPecaModal(todayS)}
+                >
+                  + Nova peça para hoje
+                </button>
+              </div>
+            ) : overdueVisible.length === 0 &&
+              todayPendingVisible.length === 0 ? (
+              <div className="todo-item">
+                <span className="hero-pill ok">✓ Tudo em dia</span>
+                <b>
+                  Todas as {todayAllVisible.length} peça
+                  {todayAllVisible.length > 1 ? "s" : ""} de hoje já estão
+                  encaminhadas.
+                </b>
+              </div>
+            ) : null}
+          </div>
+        </section>
+
         {renderSubToolbar()}
         {renderKpis(inWeek, "na semana", goal)}
 
@@ -3347,32 +3522,49 @@ export default function CentralDeConteudoPage() {
     const mk = monthKey();
     const inMonth = mine.filter((p) => p.data.startsWith(mk));
     const done = inMonth.filter((p) => DONE.includes(p.status)).length;
-    const late = mine.filter(isLate).length;
+    const overdueList = mine
+      .filter(isLate)
+      .sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
+    const todayAll = mine.filter((p) => p.data === todayS);
+    const todayPending = todayAll.filter((p) => !DONE.includes(p.status));
+    const late = overdueList.length;
 
-    const kpiBox = (lab: string, v: number, meta: number) => (
-      <div className="kpi">
-        <span>{lab}</span>
-        <b>
-          {v}
-          <small> / {meta || 0}</small>
-        </b>
-        <div className="kbar">
-          <i
-            style={{
-              width: `${meta ? Math.min(100, (v / meta) * 100) : 0}%`,
-              background: f.cor,
-            }}
-          />
-        </div>
-      </div>
-    );
+    const todayDateObj = parse(todayS);
+    const todayExtenso = `${DIAS_EXTENSO[todayDateObj.getDay()]}, ${todayDateObj.getDate()} de ${
+      MESES[todayDateObj.getMonth()]
+    } de ${todayDateObj.getFullYear()}`;
+    const wStart = parse(days[0]);
+    const wEnd = parse(days[6]);
+    const shortWeekRange = `${wStart.getDate()} ${
+      MESES_CURTOS[wStart.getMonth()]
+    } – ${wEnd.getDate()} ${MESES_CURTOS[wEnd.getMonth()]}`;
+
+    const metaPosts = +f.metaPosts || 0;
+    const metaStories = +f.metaStories || 0;
+    const faltamFeed = Math.max(0, metaPosts - po);
+    const faltamStories = Math.max(0, metaStories - st);
+    const faltamTotal = faltamFeed + faltamStories;
+
+    const feedPct = metaPosts
+      ? Math.min(100, Math.round((po / metaPosts) * 100))
+      : po > 0
+      ? 100
+      : 0;
+    const storiesPct = metaStories
+      ? Math.min(100, Math.round((st / metaStories) * 100))
+      : st > 0
+      ? 100
+      : 0;
+    const mesPct = inMonth.length
+      ? Math.min(100, Math.round((done / inMonth.length) * 100))
+      : 0;
 
     const T = temaOf(f);
     const its = novasIdeias.filter((i) => i.frente === f.id);
-    const up = mine
-      .filter((p) => !DONE.includes(p.status) && (isLate(p) || p.data >= todayS))
+    const upFuture = mine
+      .filter((p) => !DONE.includes(p.status) && p.data > todayS)
       .sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0))
-      .slice(0, 8);
+      .slice(0, 6);
     const dProx = proxDatas(f, 60);
     const busyIdeias = genBusy["ideias-" + f.id];
     const mSnap = f.metricas || {
@@ -3382,85 +3574,200 @@ export default function CentralDeConteudoPage() {
       viewsStories: 0,
     };
 
+    const heroStyle = {
+      "--hero-bg": `color-mix(in srgb, ${f.cor} 76%, #051c15)`,
+      "--hero-ink": `color-mix(in srgb, ${f.cor} 82%, #051c15)`,
+    } as React.CSSProperties;
+
     return (
       <>
-        <p className="fsub" style={{ marginTop: -8 }}>
-          {f.segmento || "Sem segmento definido"}
-          {f.tom ? ` · Tom: ${f.tom}` : ""}
-        </p>
-
-        <div className="kpis">
-          {kpiBox("Feed na semana", po, +f.metaPosts)}
-          {kpiBox("Stories na semana", st, +f.metaStories)}
-          {kpiBox("Prontas no mês", done, inMonth.length)}
-          <div className={`kpi${late ? " alert" : ""}`}>
-            <span>Atrasadas</span>
-            <b>{late}</b>
-          </div>
-        </div>
-
-        <div className="week">
-          {days.map((d, i) =>
-            renderDayCol(
-              d,
-              i,
-              inWeek.filter((p) => p.data === d),
-              [f],
-              f.id
-            )
-          )}
-        </div>
-
-        <div className="two">
-          <section
-            className="box"
-            style={{ "--c": f.cor } as React.CSSProperties}
-          >
-            <h2>
-              <span>
-                Tema {f.ritmoTema === "semana" ? "da semana" : "do mês"}{" "}
-                <small>{periodName(f)}</small>
-              </span>
+        {/* 1. O QUE FAZER HOJE — única prioridade, no topo */}
+        <section className="today-hero" style={heroStyle}>
+          <div className="today-hero-head">
+            <div>
+              <h2>Hoje · {todayExtenso}</h2>
+              <p>
+                {f.nome}
+                {f.segmento ? ` — ${f.segmento}` : ""}
+                {f.perfil ? ` · ${f.perfil}` : ""}
+                {f.tom ? ` · ${f.tom}` : ""}
+              </p>
+            </div>
+            <div className="today-hero-actions">
               <button
                 type="button"
-                className="btn sm gen"
-                disabled={genBusy["tema-ia-" + f.id]}
-                onClick={() => sugerirTemaIA(f)}
+                className="btn-light"
+                onClick={() => openNewPecaModal(todayS, f.id)}
               >
-                {genBusy["tema-ia-" + f.id]
-                  ? "Gerando…"
-                  : "Sugerir tema com IA"}
+                + Nova peça
               </button>
-            </h2>
-            <div className="field">
-              <label>Tema</label>
-              <input
-                value={T.tema}
-                onChange={(e) => saveTema(f, "tema", e.target.value)}
-                placeholder="O fio condutor do período"
-              />
             </div>
-            <div className="field">
-              <label>Pautas (uma por linha)</label>
-              <textarea
-                value={T.pautas}
-                onChange={(e) => saveTema(f, "pautas", e.target.value)}
-                style={{ minHeight: 68 }}
-              />
+          </div>
+
+          <div className="todo-list">
+            {overdueList.map((p) => (
+              <div key={p.id} className="todo-item">
+                <span className="hero-pill">
+                  ⚠ Atrasada · {dayLabel(p.data)}
+                </span>
+                <b>{p.titulo}</b>
+                <button
+                  type="button"
+                  className="btn-light"
+                  onClick={() => openEditPeca(p)}
+                >
+                  Abrir roteiro →
+                </button>
+              </div>
+            ))}
+
+            {todayPending.map((p) => (
+              <div key={p.id} className="todo-item">
+                <span className="hero-pill today-pill">Hoje · {p.tipo}</span>
+                <b>{p.titulo}</b>
+                <button
+                  type="button"
+                  className="btn-light"
+                  onClick={() => openEditPeca(p)}
+                >
+                  Abrir roteiro →
+                </button>
+              </div>
+            ))}
+
+            {todayAll.length === 0 ? (
+              <div className="todo-item">
+                <span className="hero-pill empty">Hoje · vazio</span>
+                <b>
+                  Nada agendado para {pad(todayDateObj.getDate())}/
+                  {pad(todayDateObj.getMonth() + 1)} — criar a peça que falta?
+                </b>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => openNewPecaModal(todayS, f.id)}
+                >
+                  + Nova peça para hoje
+                </button>
+              </div>
+            ) : overdueList.length === 0 && todayPending.length === 0 ? (
+              <div className="todo-item">
+                <span className="hero-pill ok">✓ Tudo em dia</span>
+                <b>
+                  Nenhuma peça atrasada e as entregas de hoje já estão
+                  encaminhadas.
+                </b>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => openNewPecaModal(todayS, f.id)}
+                >
+                  + Nova peça extra
+                </button>
+              </div>
+            ) : null}
+          </div>
+        </section>
+
+        {/* 2. PROGRESSO DA SEMANA + CAIXA DE IDEIAS */}
+        <div className="dash-grid">
+          <section
+            className="dash-card"
+            style={{ "--c": f.cor } as React.CSSProperties}
+          >
+            <div className="dash-card-head">
+              <h3>
+                Progresso da semana <small>{shortWeekRange}</small>
+              </h3>
             </div>
-            <div className="field">
-              <label>Função dos posts no mês</label>
-              {renderFunnel(inMonth)}
+            <div className="progress-row">
+              <span>Feed</span>
+              <div className="pbar">
+                <i
+                  className={feedPct > 0 && feedPct < 100 ? "partial" : ""}
+                  style={{ width: `${feedPct}%` }}
+                />
+              </div>
+              <b>
+                {po} / {metaPosts}
+              </b>
             </div>
+            <div className="progress-row">
+              <span>Stories</span>
+              <div className="pbar">
+                <i
+                  className={
+                    storiesPct > 0 && storiesPct < 100 ? "partial" : ""
+                  }
+                  style={{ width: `${storiesPct}%` }}
+                />
+              </div>
+              <b>
+                {st} / {metaStories}
+              </b>
+            </div>
+            <div className="progress-row">
+              <span>No mês</span>
+              <div className="pbar">
+                <i style={{ width: `${mesPct}%` }} />
+              </div>
+              <b>
+                {done} / {inMonth.length}
+              </b>
+            </div>
+            <p className="dash-subnote">
+              {faltamTotal > 0
+                ? `Faltam ${faltamTotal} peça${
+                    faltamTotal > 1 ? "s" : ""
+                  } para fechar a semana.${
+                    late > 0
+                      ? ` Você tem ${late} atrasada${
+                          late > 1 ? "s" : ""
+                        } acima.`
+                      : ""
+                  }`
+                : metaPosts + metaStories > 0
+                ? `Meta da semana batida!${
+                    late > 0
+                      ? ` Ainda há ${late} atrasada${
+                          late > 1 ? "s" : ""
+                        } acima para resolver.`
+                      : ""
+                  }`
+                : "Defina suas metas semanais nas configurações abaixo."}
+            </p>
           </section>
 
-          <section className="box">
-            <h2>
-              Ideias desta frente <small>{its.length} esperando</small>
-            </h2>
+          <section
+            className="dash-card"
+            style={{ "--c": f.cor } as React.CSSProperties}
+          >
+            <div className="dash-card-head">
+              <h3>
+                Caixa de ideias{" "}
+                <small>
+                  {its.length} desta frente
+                  {nvCount !== its.length ? ` · ${nvCount} no total` : ""}
+                </small>
+              </h3>
+              {isAiConnected ? (
+                <button
+                  type="button"
+                  className="btn gen sm"
+                  disabled={busyIdeias}
+                  onClick={() => gerarIdeiasIA(f)}
+                >
+                  <svg className="i" viewBox="0 0 24 24">
+                    <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />
+                  </svg>
+                  {busyIdeias ? "Gerando…" : "Gerar com IA"}
+                </button>
+              ) : null}
+            </div>
+
             {dProx.length > 0 ? (
-              <div className="datas">
-                {dProx.slice(0, 5).map((x, idx) => (
+              <div className="datas" style={{ marginBottom: 8 }}>
+                {dProx.slice(0, 4).map((x, idx) => (
                   <span key={idx} className="dchip">
                     <b>
                       {x.data.slice(8)}/{x.data.slice(5, 7)}
@@ -3470,89 +3777,240 @@ export default function CentralDeConteudoPage() {
                 ))}
               </div>
             ) : null}
-            {isAiConnected ? (
-              <button
-                className="btn gen sm"
-                style={{ alignSelf: "flex-start" }}
-                disabled={busyIdeias}
-                onClick={() => gerarIdeiasIA(f)}
-              >
-                <svg className="i" viewBox="0 0 24 24">
-                  <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />
-                </svg>
-                {busyIdeias ? "Gerando ideias…" : "Gerar ideias com IA"}
-              </button>
-            ) : (
-              <p className="seg" style={{ margin: 0 }}>
+
+            {!isAiConnected ? (
+              <p className="dash-subnote" style={{ marginTop: 0 }}>
                 IA desconectada.{" "}
                 <button
                   type="button"
-                  className="linkbtn"
-                  style={{ color: "var(--accent)", fontWeight: 600 }}
+                  className="tema-inline-link"
                   onClick={() => setSettingsOpen(true)}
                 >
-                  <span>Configurar chave nas Configurações (engrenagem no menu)</span>
+                  Configurar chave nas Configurações
                 </button>
               </p>
-            )}
-            <div className="ideas mini-ideas">
+            ) : null}
+
+            <div className="mini-ideas">
               {its.length > 0 ? (
-                its.map((i) => renderIdeaCard(i, false))
+                its.slice(0, 4).map((i) => renderIdeaCard(i, false))
               ) : (
-                <span className="empty">Nenhuma ideia pendente nesta frente.</span>
+                <div className="idea" style={{ color: "var(--muted)" }}>
+                  💡 Nenhuma ideia aguardando para {f.nome}.{" "}
+                  {nvCount > 0 ? (
+                    <button
+                      type="button"
+                      className="tema-inline-link"
+                      onClick={() => setView("ideias")}
+                    >
+                      Ver {nvCount} na caixa geral →
+                    </button>
+                  ) : null}
+                </div>
               )}
-            </div>
-          </section>
-        </div>
-
-        <div className="two">
-          <section className="box">
-            <h2>
-              Próximas entregas <small>desta frente</small>
-            </h2>
-            <div className="list">
-              {up.length > 0 ? (
-                up.map((p) => renderLrow(p, false))
-              ) : (
-                <div className="empty">Nada pendente nesta frente.</div>
-              )}
-            </div>
-          </section>
-          <section className="box">
-            <h2>
-              Métricas da frente{" "}
-              <small>
+              {its.length > 4 ? (
                 <button
-                  className="linkbtn"
-                  onClick={() => setView("metricas")}
-                  style={{ color: "var(--accent)", fontWeight: 600 }}
+                  type="button"
+                  className="tema-inline-link"
+                  style={{ alignSelf: "flex-start", marginTop: 4 }}
+                  onClick={() => setView("ideias")}
                 >
-                  <span>Editar todas →</span>
+                  Ver todas as {its.length} ideias desta frente →
                 </button>
-              </small>
-            </h2>
-            <div className="soonbox">
-              <div>
-                <b>{mSnap.seguidores.toLocaleString("pt-BR")}</b>
-                Seguidores
-              </div>
-              <div>
-                <b>{mSnap.alcance.toLocaleString("pt-BR")}</b>
-                Alcance (30d)
-              </div>
-              <div>
-                <b>{mSnap.engajamento}%</b>
-                Engajamento
-              </div>
-              <div>
-                <b>{mSnap.viewsStories.toLocaleString("pt-BR")}</b>
-                Views stories
-              </div>
+              ) : null}
             </div>
           </section>
         </div>
 
-        {renderFrenteConfigPanel(f, true)}
+        {/* 3. MÉTRICAS */}
+        <section className="metrics" aria-label="Métricas da frente">
+          <button
+            type="button"
+            className="metric"
+            onClick={() => setView("metricas")}
+            title="Clique para editar métricas"
+          >
+            <b>{mSnap.seguidores.toLocaleString("pt-BR")}</b>
+            <span>seguidores</span>
+          </button>
+          <button
+            type="button"
+            className="metric"
+            onClick={() => setView("metricas")}
+            title="Clique para editar métricas"
+          >
+            <b>{mSnap.alcance.toLocaleString("pt-BR")}</b>
+            <span>alcance · 30 dias</span>
+          </button>
+          <button
+            type="button"
+            className="metric"
+            onClick={() => setView("metricas")}
+            title="Clique para editar métricas"
+          >
+            <b>{String(mSnap.engajamento).replace(".", ",")}%</b>
+            <span>engajamento</span>
+          </button>
+          <button
+            type="button"
+            className="metric"
+            onClick={() => setView("metricas")}
+            title="Clique para editar métricas"
+          >
+            <b>{mSnap.viewsStories.toLocaleString("pt-BR")}</b>
+            <span>views de stories</span>
+          </button>
+        </section>
+
+        {/* 4. CALENDÁRIO COMPACTO + TEMA DO PERÍODO */}
+        <section
+          className="dash-card"
+          style={{ "--c": f.cor } as React.CSSProperties}
+        >
+          <div className="dash-card-head">
+            <h3>
+              Semana · {periodLabelWeek()}
+            </h3>
+            <div className="ctrls">
+              <button
+                type="button"
+                className="btn icon"
+                onClick={() => navigatePeriod(-1)}
+                aria-label="Semana anterior"
+              >
+                <svg className="i" viewBox="0 0 24 24">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="btn sm"
+                onClick={() => navigatePeriod(0)}
+              >
+                Esta semana
+              </button>
+              <button
+                type="button"
+                className="btn icon"
+                onClick={() => navigatePeriod(1)}
+                aria-label="Próxima semana"
+              >
+                <svg className="i" viewBox="0 0 24 24">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div className="week">
+            {days.map((d, i) =>
+              renderDayCol(
+                d,
+                i,
+                inWeek.filter((p) => p.data === d),
+                [f],
+                f.id
+              )
+            )}
+          </div>
+
+          <div className="tema-inline">
+            <div className="tema-inline-bar">
+              <span>
+                Tema {f.ritmoTema === "semana" ? "da semana" : "do mês"} (
+                {periodName(f)}):{" "}
+                {T.tema ? (
+                  <b>{T.tema}</b>
+                ) : (
+                  <>
+                    ainda vazio —{" "}
+                    <button
+                      type="button"
+                      className="tema-inline-link"
+                      onClick={() => setTemaInlineOpen(true)}
+                    >
+                      definir tema de {periodName(f)}
+                    </button>
+                  </>
+                )}
+              </span>
+              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                <button
+                  type="button"
+                  className="btn sm gen"
+                  disabled={genBusy["tema-ia-" + f.id]}
+                  onClick={() => {
+                    setTemaInlineOpen(true);
+                    sugerirTemaIA(f);
+                  }}
+                >
+                  {genBusy["tema-ia-" + f.id]
+                    ? "Gerando…"
+                    : "Sugerir tema com IA"}
+                </button>
+                <button
+                  type="button"
+                  className="btn sm"
+                  onClick={() => setTemaInlineOpen((v) => !v)}
+                >
+                  {temaInlineOpen ? "Ocultar tema" : "Editar tema e funil"}
+                </button>
+              </div>
+            </div>
+
+            {temaInlineOpen ? (
+              <div className="tema-inline-editor">
+                <div className="field">
+                  <label>Tema ({periodName(f)})</label>
+                  <input
+                    value={T.tema}
+                    onChange={(e) => saveTema(f, "tema", e.target.value)}
+                    placeholder="O fio condutor do período"
+                  />
+                </div>
+                <div className="field">
+                  <label>Função dos posts no mês</label>
+                  {renderFunnel(inMonth)}
+                </div>
+                <div className="field" style={{ gridColumn: "1 / -1" }}>
+                  <label>Pautas (uma por linha)</label>
+                  <textarea
+                    value={T.pautas}
+                    onChange={(e) => saveTema(f, "pautas", e.target.value)}
+                    style={{ minHeight: 68 }}
+                  />
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </section>
+
+        {upFuture.length > 0 ? (
+          <section className="dash-card">
+            <div className="dash-card-head">
+              <h3>
+                Próximas entregas <small>desta frente</small>
+              </h3>
+            </div>
+            <div className="list">
+              {upFuture.map((p) => renderLrow(p, false))}
+            </div>
+          </section>
+        ) : null}
+
+        {/* 5. DIRETRIZES RECOLHIDAS — não ocupam mais uma tela inteira */}
+        <details className="frente-details">
+          <summary>
+            <span>
+              Diretrizes e configurações da frente
+              <span className="sum-preview">
+                {[f.perfil, f.segmento].filter(Boolean).join(" · ")}
+              </span>
+            </span>
+            <span className="sum-chevron">Editar ▾</span>
+          </summary>
+          {renderFrenteConfigPanel(f, true)}
+        </details>
       </>
     );
   };
@@ -4618,229 +5076,283 @@ export default function CentralDeConteudoPage() {
       ? fr(prevNav.cur).nome
       : TITLES[prevNav.view] || "Calendário";
 
-  return (
-    <div className="shell">
-      {/* MENU LATERAL */}
-      <aside className="side">
-        <div className="logo">
-          <span className="mark">C</span>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <b>Central de Conteúdo</b>
-            <small>Lohan Akin</small>
-          </div>
-        </div>
+  const topBadgeLabel = activePeca
+    ? fr(activePeca.frente).nome
+    : activeFrente
+    ? activeFrente.nome
+    : TITLES[view] || "Calendário";
 
+  const topBadgeColor = activePeca
+    ? fr(activePeca.frente).cor
+    : activeFrente
+    ? activeFrente.cor
+    : undefined;
+
+  return (
+    <div className="app-frame">
+      {/* BARRA SUPERIOR FIXA */}
+      <header className="topbar">
         <button
           type="button"
-          className={`sai${cmdOpen ? " on" : ""}`}
-          onClick={() => setCmdOpen(!cmdOpen)}
-          title="Conte o que rolou ou o que precisa planejar e a IA organiza peças, temas e ideias"
+          className="top-brand"
+          onClick={() => {
+            setPrevNav(null);
+            setView(homeMode);
+            window.scrollTo(0, 0);
+          }}
         >
-          <svg className="i" viewBox="0 0 24 24">
-            <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
-            <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
-          </svg>
-          <span>Pedir à IA</span>
-          <kbd>Ctrl K</kbd>
+          <span className="top-brand-title">
+            Central de Conteúdo <span>· Lohan Akin</span>
+          </span>
         </button>
 
-        <nav className="sgroup views" aria-label="Visões">
-          {(
-            [
-              {
-                id: "cal",
-                label: "Calendário",
-                current: view === "semana" || view === "mes" || view === "pipeline",
-                go: () => setView(homeMode),
-                icon: (
-                  <>
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M3 10h18M8 3v4M16 3v4" />
-                  </>
-                ),
-              },
-              {
-                id: "hoje",
-                label: "Hoje",
-                current: view === "hoje",
-                go: () => setView("hoje"),
-                icon: (
-                  <>
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="m8.5 12 2.5 2.5 4.5-5" />
-                  </>
-                ),
-              },
-              {
-                id: "ideias",
-                label: "Caixa de ideias",
-                current: view === "ideias",
-                go: () => setView("ideias"),
-                badge: nvCount,
-                icon: (
-                  <>
-                    <path d="M22 12h-6l-2 3h-4l-2-3H2" />
-                    <path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z" />
-                  </>
-                ),
-              },
-              {
-                id: "temas",
-                label: "Temas",
-                current: view === "temas",
-                go: () => setView("temas"),
-                icon: (
-                  <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" />
-                ),
-              },
-              {
-                id: "metricas",
-                label: "Métricas",
-                current: view === "metricas",
-                go: () => setView("metricas"),
-                icon: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
-              },
-            ] as {
-              id: string;
-              label: string;
-              current: boolean;
-              go: () => void;
-              badge?: number;
-              icon: React.ReactNode;
-            }[]
-          ).map((it) => (
-            <button
-              key={it.id}
-              className="sitem"
-              aria-current={it.current}
-              onClick={() => {
-                setPrevNav(null);
-                it.go();
-                window.scrollTo(0, 0);
-              }}
-            >
-              <svg className="i" viewBox="0 0 24 24">
-                {it.icon}
-              </svg>
-              {it.label}
-              {it.badge ? <span className="badge">{it.badge}</span> : null}
-            </button>
-          ))}
-        </nav>
+        <span
+          className="top-badge"
+          style={
+            topBadgeColor
+              ? ({ "--c": topBadgeColor } as React.CSSProperties)
+              : undefined
+          }
+        >
+          {topBadgeLabel}
+        </span>
 
-        <div className="fronts">
-          <div className="fhead-side">
-            <span>Frentes</span>
+        <div className="top-actions">
+          <button
+            type="button"
+            className={`top-pill-btn${view === "hoje" ? " on" : ""}`}
+            onClick={() => {
+              setPrevNav(null);
+              setView("hoje");
+              window.scrollTo(0, 0);
+            }}
+            title="Abrir lista de stories para postar hoje"
+          >
+            <svg className="i" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m8.5 12 2.5 2.5 4.5-5" />
+            </svg>
+            Hoje
+          </button>
+
+          <button
+            type="button"
+            className={`top-pill-btn${cmdOpen ? " on" : ""}`}
+            onClick={() => setCmdOpen(!cmdOpen)}
+            title="Conte o que rolou ou o que precisa planejar e a IA organiza peças, temas e ideias"
+          >
+            <svg className="i" viewBox="0 0 24 24">
+              <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
+              <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+            </svg>
+            Pedir à IA
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <div
+            className={`saved${syncMode === "online" ? "" : " local"}`}
+            title={statusMsg || undefined}
+          >
+            ✓ Salvo automaticamente
+            <small>
+              {syncMode === "online"
+                ? "na nuvem · sincronizado"
+                : syncMode === "local"
+                ? "salvo no PC · local"
+                : "carregando…"}
+            </small>
+          </div>
+
+          <div className="top-icons">
             <button
               type="button"
-              className={`sicon${view === "frentes" ? " on" : ""}`}
+              className="sicon"
+              onClick={cycleTheme}
+              title={`Tema: ${
+                theme === "auto"
+                  ? "automático"
+                  : theme === "dark"
+                  ? "escuro"
+                  : "claro"
+              } (clique para trocar)`}
+              aria-label="Alternar tema"
+            >
+              <svg className="i" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="sicon"
+              onClick={() => setSettingsOpen(true)}
+              title="Configurações"
+              aria-label="Configurações"
+            >
+              <svg className="i" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+              </svg>
+            </button>
+          </div>
+          <div id="savemsg" className="sr-only">
+            {statusMsg}
+          </div>
+        </div>
+      </header>
+
+      <div className="shell">
+        {/* MENU LATERAL */}
+        <aside className="side">
+          <nav className="sgroup views" aria-label="Visões">
+            <h2 className="side-sec">Planejar</h2>
+            {(
+              [
+                {
+                  id: "cal",
+                  label: "Calendário",
+                  current:
+                    view === "semana" || view === "mes" || view === "pipeline",
+                  go: () => setView(homeMode),
+                  icon: (
+                    <>
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M3 10h18M8 3v4M16 3v4" />
+                    </>
+                  ),
+                },
+                {
+                  id: "ideias",
+                  label: "Caixa de ideias",
+                  current: view === "ideias",
+                  go: () => setView("ideias"),
+                  badge: nvCount,
+                  icon: (
+                    <>
+                      <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+                      <path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z" />
+                    </>
+                  ),
+                },
+                {
+                  id: "temas",
+                  label: "Temas",
+                  current: view === "temas",
+                  go: () => setView("temas"),
+                  icon: (
+                    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" />
+                  ),
+                },
+                {
+                  id: "metricas",
+                  label: "Métricas",
+                  current: view === "metricas",
+                  go: () => setView("metricas"),
+                  icon: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+                },
+              ] as {
+                id: string;
+                label: string;
+                current: boolean;
+                go: () => void;
+                badge?: number;
+                icon: React.ReactNode;
+              }[]
+            ).map((it) => (
+              <button
+                key={it.id}
+                className="sitem"
+                aria-current={it.current}
+                onClick={() => {
+                  setPrevNav(null);
+                  it.go();
+                  window.scrollTo(0, 0);
+                }}
+              >
+                <svg className="i" viewBox="0 0 24 24">
+                  {it.icon}
+                </svg>
+                {it.label}
+                {it.badge ? <span className="badge">{it.badge}</span> : null}
+              </button>
+            ))}
+          </nav>
+
+          <div className="fronts">
+            {CATS.map((c) => {
+              const fs = byCat(c);
+              if (!fs.length) return null;
+              return (
+                <div key={c} className="sgroup">
+                  <button
+                    className="slabel"
+                    onClick={() => toggleCatHidden(c)}
+                    title={`Mostrar ou esconder ${c} nos calendários`}
+                  >
+                    {c === "Pessoal" ? "Frentes" : c}
+                  </button>
+                  {fs.map((f) => {
+                    const isActiveFront =
+                      view === "frente" && curFrenteId === f.id;
+                    const wc = wcount(f.id);
+                    return (
+                      <div
+                        key={f.id}
+                        className={`frow${hidden.has(f.id) ? " off" : ""}`}
+                        style={{ "--c": f.cor } as React.CSSProperties}
+                      >
+                        <button
+                          className="sitem fitem"
+                          aria-current={isActiveFront}
+                          onClick={() => openFrentePage(f.id)}
+                          title={`Abrir a página de ${f.nome}`}
+                        >
+                          <span className="dot" />
+                          <span className="fmeta-wrap">
+                            <span className="nm">{f.nome}</span>
+                            {c === "Pessoal" || isActiveFront ? (
+                              <small className="fsub-side">
+                                {c}
+                                {isActiveFront ? " · ativa" : ""}
+                              </small>
+                            ) : null}
+                          </span>
+                          <span className="ct">{wc || ""}</span>
+                        </button>
+                        <button
+                          className="eye"
+                          aria-pressed={!hidden.has(f.id)}
+                          onClick={() => toggleHidden(f.id)}
+                          title="Mostrar ou esconder nos calendários"
+                        >
+                          <svg className="i" viewBox="0 0 24 24">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })}
+
+            <button
+              type="button"
+              className={`manage-fronts-btn${view === "frentes" ? " on" : ""}`}
               onClick={() => {
                 setPrevNav(null);
                 setView("frentes");
                 window.scrollTo(0, 0);
               }}
-              title="Gerenciar frentes"
-              aria-label="Gerenciar frentes"
             >
-              <svg className="i" viewBox="0 0 24 24">
-                <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
-                <circle cx="16" cy="6" r="2" />
-                <circle cx="10" cy="12" r="2" />
-                <circle cx="18" cy="18" r="2" />
-              </svg>
+              + Gerenciar frentes
             </button>
           </div>
-          {CATS.map((c) => {
-            const fs = byCat(c);
-            if (!fs.length) return null;
-            return (
-              <div key={c} className="sgroup">
-                <button
-                  className="slabel"
-                  onClick={() => toggleCatHidden(c)}
-                  title={`Mostrar ou esconder ${c} nos calendários`}
-                >
-                  {c}
-                </button>
-                {fs.map((f) => (
-                  <div
-                    key={f.id}
-                    className={`frow${hidden.has(f.id) ? " off" : ""}`}
-                    style={{ "--c": f.cor } as React.CSSProperties}
-                  >
-                    <button
-                      className="sitem fitem"
-                      aria-current={view === "frente" && curFrenteId === f.id}
-                      onClick={() => openFrentePage(f.id)}
-                      title={`Abrir a página de ${f.nome}`}
-                    >
-                      <span className="dot" />
-                      <span className="nm">{f.nome}</span>
-                      <span className="ct">{wcount(f.id) || ""}</span>
-                    </button>
-                    <button
-                      className="eye"
-                      aria-pressed={!hidden.has(f.id)}
-                      onClick={() => toggleHidden(f.id)}
-                      title="Mostrar ou esconder nos calendários"
-                    >
-                      <svg className="i" viewBox="0 0 24 24">
-                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-                        <circle cx="12" cy="12" r="3" />
-                      </svg>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            );
-          })}
-        </div>
+        </aside>
 
-        <div className="sfoot">
-          <span
-            className="sync-pill"
-            title={statusMsg || undefined}
-          >
-            <span
-              className={`sync-dot${syncMode === "online" ? "" : " local"}`}
-            />
-            {syncMode === "online" ? "Sincronizado" : "Salvo no PC"}
-          </span>
-          <span style={{ flex: 1 }} />
-          <button
-            type="button"
-            className="sicon"
-            onClick={cycleTheme}
-            title={`Tema: ${
-              theme === "auto" ? "automático" : theme === "dark" ? "escuro" : "claro"
-            } (clique para trocar)`}
-            aria-label="Alternar tema"
-          >
-            <svg className="i" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="8" />
-              <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            className="sicon"
-            onClick={() => setSettingsOpen(true)}
-            title="Configurações"
-            aria-label="Configurações"
-          >
-            <svg className="i" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-            </svg>
-          </button>
-          <div id="savemsg" className="sr-only">
-            {statusMsg}
-          </div>
-        </div>
-      </aside>
-
-      {/* ÁREA PRINCIPAL */}
-      <main className="main">
+        {/* ÁREA PRINCIPAL */}
+        <main className="main">
         {activePeca ? (
           <div className="mhead">
             <div>
@@ -4880,55 +5392,7 @@ export default function CentralDeConteudoPage() {
               </div>
             </div>
           </div>
-        ) : activeFrente ? (
-          <div className="mhead">
-            <div
-              className="fhead"
-              style={{ "--c": activeFrente.cor } as React.CSSProperties}
-            >
-              <span className="av">{ini(activeFrente)}</span>
-              <div>
-                <div className="eyebrow">
-                  {catOf(activeFrente)}
-                  {activeFrente.perfil ? ` · ${activeFrente.perfil}` : ""}
-                </div>
-                <h1>{activeFrente.nome}</h1>
-              </div>
-            </div>
-            <div className="ctrls">
-              <button
-                className="btn icon"
-                onClick={() => navigatePeriod(-1)}
-                aria-label="Anterior"
-              >
-                <svg className="i" viewBox="0 0 24 24">
-                  <path d="m15 18-6-6 6-6" />
-                </svg>
-              </button>
-              <button className="btn" onClick={() => navigatePeriod(0)}>
-                Hoje
-              </button>
-              <button
-                className="btn icon"
-                onClick={() => navigatePeriod(1)}
-                aria-label="Próximo"
-              >
-                <svg className="i" viewBox="0 0 24 24">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </button>
-              <button
-                className="btn primary"
-                onClick={() => openNewPecaModal(cursor, activeFrente.id)}
-              >
-                <svg className="i" viewBox="0 0 24 24">
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-                Nova peça
-              </button>
-            </div>
-          </div>
-        ) : (
+        ) : activeFrente ? null : (
           <div className="mhead">
             <div>
               <div className="eyebrow">{TITLES[view]}</div>
@@ -4993,7 +5457,7 @@ export default function CentralDeConteudoPage() {
                     </svg>
                   </button>
                   <button className="btn" onClick={() => navigatePeriod(0)}>
-                    Hoje
+                    {view === "mes" ? "Mês atual" : "Esta semana"}
                   </button>
                   <button
                     className="btn icon"
@@ -5695,6 +6159,7 @@ export default function CentralDeConteudoPage() {
           {toastMsg}
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
